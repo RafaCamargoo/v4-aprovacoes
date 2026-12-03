@@ -1,0 +1,57 @@
+/* =========================================================
+   DADOS DO PROJETO — é só editar este arquivo
+   ---------------------------------------------------------
+   • Para cada cliente:
+     - slug: nome da pasta em /clientes/
+     - cor: cor de destaque da página do cliente
+     - status: "aguardando" | "aprovado" | "ajustes" (aparece só no painel)
+     - natal / anoNovo: lista de arquivos dentro de /clientes/<slug>/kvs/
+       Se o arquivo ainda não existir, a página mostra um espaço reservado.
+   ========================================================= */
+
+window.CONFIG = {
+  campanha: "Natal & Ano Novo 2026"
+};
+
+window.CLIENTES = [
+  {
+    slug: "vloca",
+    nome: "Vloca",
+    cor: "#E4572E",
+    status: "aguardando",
+    natal: ["natal-01.jpg"],
+    anoNovo: ["ano-novo-01.jpg"]
+  },
+  {
+    slug: "new-safes",
+    nome: "New Safes",
+    cor: "#1F4E9C",
+    status: "aguardando",
+    natal: ["natal-01.jpg"],
+    anoNovo: ["ano-novo-01.jpg"]
+  },
+  {
+    slug: "natuclean",
+    nome: "Natuclean",
+    cor: "#4CAF32",
+    status: "aguardando",
+    natal: ["natal-01.jpg"],
+    anoNovo: ["ano-novo-01.jpg"]
+  },
+  {
+    slug: "global-cotton",
+    nome: "Global Cotton",
+    cor: "#2A8FD8",
+    status: "aguardando",
+    natal: ["natal-01.jpg"],
+    anoNovo: ["ano-novo-01.jpg"]
+  },
+  {
+    slug: "vitoria-trofeus",
+    nome: "Vitória Troféus",
+    cor: "#C8202A",
+    status: "aguardando",
+    natal: ["natal-01.jpg"],
+    anoNovo: ["ano-novo-01.jpg"]
+  }
+];
