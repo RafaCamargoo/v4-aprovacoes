@@ -142,7 +142,14 @@
       </figure>`;
     };
 
+    const v4 = c.tema === "v4";
+    if (v4) document.body.classList.add("tema-v4");
+    const cubo = (cls) => `<div class="cube ${cls}"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
     root.innerHTML = `
+      ${v4 ? `<div class="p-bg" aria-hidden="true">
+        <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+        <div class="floor"></div>${cubo("c1")}${cubo("c2")}${cubo("c3")}
+      </div>` : ""}
       <div class="spot" aria-hidden="true"></div>
       <header class="hero"><div class="wrap">
         <span class="eyebrow">${esc(campanha)}</span>
@@ -170,6 +177,8 @@
       window.addEventListener("pointermove", (e) => {
         spot.style.setProperty("--x", e.clientX + "px");
         spot.style.setProperty("--y", e.clientY + "px");
+        document.documentElement.style.setProperty("--px", (e.clientX / innerWidth - 0.5).toFixed(3));
+        document.documentElement.style.setProperty("--py", (e.clientY / innerHeight - 0.5).toFixed(3));
         spot.classList.add("on");
       }, { passive: true });
     }

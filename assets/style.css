@@ -92,95 +92,107 @@ button,a{font:inherit;color:inherit}
 /* =========================================================
    PAINEL · visual V4 (vermelho, preto, 3D e liquid glass)
    ========================================================= */
-.painel{--v4:#E50915;--v4-dark:#9E0610;--bg:#070708;--accent:var(--v4);background:var(--bg);font-family:"Inter",system-ui,sans-serif}
-.painel .p-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;perspective:1000px}
-.painel .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
-.painel .o1{width:520px;height:520px;background:var(--v4);top:-160px;right:-120px}
-.painel .o2{width:380px;height:380px;background:#ff3b30;bottom:-120px;left:-140px;opacity:.35;animation-duration:22s}
-.painel .o3{width:300px;height:300px;background:#7a0510;top:45%;left:40%;opacity:.45;animation-duration:26s}
+:is(.painel,.tema-v4){--v4:#E50915;--v4-dark:#9E0610;--bg:#070708;--accent:var(--v4);background:var(--bg);font-family:"Inter",system-ui,sans-serif}
+:is(.painel,.tema-v4) .p-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;perspective:1000px}
+:is(.painel,.tema-v4) .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+:is(.painel,.tema-v4) .o1{width:520px;height:520px;background:var(--v4);top:-160px;right:-120px}
+:is(.painel,.tema-v4) .o2{width:380px;height:380px;background:#ff3b30;bottom:-120px;left:-140px;opacity:.35;animation-duration:22s}
+:is(.painel,.tema-v4) .o3{width:300px;height:300px;background:#7a0510;top:45%;left:40%;opacity:.45;animation-duration:26s}
 @keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
-.painel .floor{position:absolute;left:-50%;width:200%;bottom:-8%;height:55%;
+:is(.painel,.tema-v4) .floor{position:absolute;left:-50%;width:200%;bottom:-8%;height:55%;
   background-image:linear-gradient(rgba(229,9,21,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(229,9,21,.28) 1px,transparent 1px);
   background-size:64px 64px;transform:rotateX(72deg);transform-origin:bottom;
   -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);animation:floor 12s linear infinite}
 @keyframes floor{to{background-position:0 64px,0 0}}
 
 /* cubos de vidro flutuando */
-.painel .cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;
+:is(.painel,.tema-v4) .cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;
   animation:spin var(--t) linear infinite;translate:calc(var(--px,0) * var(--k)) calc(var(--py,0) * var(--k))}
-.painel .cube i{position:absolute;inset:0;border:1px solid rgba(255,90,90,.45);
+:is(.painel,.tema-v4) .cube i{position:absolute;inset:0;border:1px solid rgba(255,90,90,.45);
   background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(229,9,21,.08));box-shadow:inset 0 0 24px rgba(229,9,21,.25)}
-.painel .cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
-.painel .cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.painel .cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
-.painel .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
-.painel .cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
-.painel .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-.painel .c1{--s:90px;--t:24s;--k:-40px;top:62%;left:6%}
-.painel .c2{--s:56px;--t:18s;--k:60px;top:18%;left:48%}
-.painel .c3{--s:120px;--t:30s;--k:-30px;bottom:10%;right:8%}
+:is(.painel,.tema-v4) .cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+:is(.painel,.tema-v4) .cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+:is(.painel,.tema-v4) .cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+:is(.painel,.tema-v4) .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+:is(.painel,.tema-v4) .cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+:is(.painel,.tema-v4) .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+:is(.painel,.tema-v4) .c1{--s:90px;--t:24s;--k:-40px;top:62%;left:6%}
+:is(.painel,.tema-v4) .c2{--s:56px;--t:18s;--k:60px;top:18%;left:48%}
+:is(.painel,.tema-v4) .c3{--s:120px;--t:30s;--k:-30px;bottom:10%;right:8%}
 @keyframes spin{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(720deg)}}
 
 /* hero */
-.painel .p-hero{position:relative;z-index:1;padding:44px 0 20px}
-.painel .p-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
-@media(min-width:820px){.painel .p-hero-in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
-.painel .eyebrow{color:#fff;opacity:.75}
-.painel .eyebrow::before{background:var(--v4);height:3px}
-.painel .p-hero h1{font-size:clamp(40px,9vw,76px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin:14px 0 14px}
-.painel .p-hero p{color:rgba(255,255,255,.62);max-width:520px}
-.painel .p-hero code{color:#fff;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+:is(.painel,.tema-v4) .p-hero{position:relative;z-index:1;padding:44px 0 20px}
+:is(.painel,.tema-v4) .p-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media(min-width:820px){:is(.painel,.tema-v4) .p-hero-in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+:is(.painel,.tema-v4) .eyebrow{color:#fff;opacity:.75}
+:is(.painel,.tema-v4) .eyebrow::before{background:var(--v4);height:3px}
+:is(.painel,.tema-v4) .p-hero h1{font-size:clamp(40px,9vw,76px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin:14px 0 14px}
+:is(.painel,.tema-v4) .p-hero p{color:rgba(255,255,255,.62);max-width:520px}
+:is(.painel,.tema-v4) .p-hero code{color:#fff;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
 
 /* logo V4 em 3D */
-.painel .logo3d{position:relative;display:grid;place-items:center;perspective:900px;height:clamp(200px,34vw,340px);order:-1}
-@media(min-width:820px){.painel .logo3d{order:0}}
-.painel .tile{--size:clamp(130px,22vw,230px);position:relative;width:var(--size);height:var(--size);transform-style:preserve-3d;
+:is(.painel,.tema-v4) .logo3d{position:relative;display:grid;place-items:center;perspective:900px;height:clamp(200px,34vw,340px);order:-1}
+@media(min-width:820px){:is(.painel,.tema-v4) .logo3d{order:0}}
+:is(.painel,.tema-v4) .tile{--size:clamp(130px,22vw,230px);position:relative;width:var(--size);height:var(--size);transform-style:preserve-3d;
   transform:rotateX(calc(14deg + var(--py,0) * -24deg)) rotateY(calc(-24deg + var(--px,0) * 34deg));transition:transform .25s ease-out;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -12px}}
-.painel .tile-layer{position:absolute;inset:0;border-radius:18%;background:linear-gradient(135deg,#c30812,var(--v4-dark));transform:translateZ(var(--z))}
-.painel .tile-layer:last-of-type{box-shadow:0 0 60px rgba(229,9,21,.55)}
-.painel .tile-front{position:absolute;inset:0;border-radius:18%;overflow:hidden;transform:translateZ(1px);
+:is(.painel,.tema-v4) .tile-layer{position:absolute;inset:0;border-radius:18%;background:linear-gradient(135deg,#c30812,var(--v4-dark));transform:translateZ(var(--z))}
+:is(.painel,.tema-v4) .tile-layer:last-of-type{box-shadow:0 0 60px rgba(229,9,21,.55)}
+:is(.painel,.tema-v4) .tile-front{position:absolute;inset:0;border-radius:18%;overflow:hidden;transform:translateZ(1px);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -6px 18px rgba(0,0,0,.25)}
-.painel .tile-front img{width:100%;height:100%;object-fit:cover}
-.painel .tile-glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12));
+:is(.painel,.tema-v4) .tile-front img{width:100%;height:100%;object-fit:cover}
+:is(.painel,.tema-v4) .tile-glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12));
   mix-blend-mode:screen;transform:translateX(calc(var(--px,0) * -40%))}
-.painel .tile-shadow{position:absolute;bottom:4%;width:55%;height:22px;border-radius:50%;background:radial-gradient(rgba(229,9,21,.5),transparent 70%);filter:blur(10px);animation:sh 6s ease-in-out infinite}
+:is(.painel,.tema-v4) .tile-shadow{position:absolute;bottom:4%;width:55%;height:22px;border-radius:50%;background:radial-gradient(rgba(229,9,21,.5),transparent 70%);filter:blur(10px);animation:sh 6s ease-in-out infinite}
 @keyframes sh{50%{transform:scale(.8);opacity:.6}}
 
 /* liquid glass */
-.painel .glass{position:relative;overflow:hidden;isolation:isolate;
+:is(.painel,.tema-v4) .glass{position:relative;overflow:hidden;isolation:isolate;
   background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 45%,rgba(255,255,255,.07));
   -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   border:1px solid rgba(255,255,255,.16);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px -24px rgba(0,0,0,.8)}
-.painel .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+:is(.painel,.tema-v4) .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 38%)}
-.painel .stats{margin-top:24px}
-.painel .stat{border-radius:14px;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.14)}
-.painel .stat b{color:#fff}
+:is(.painel,.tema-v4) .stats{margin-top:24px}
+:is(.painel,.tema-v4) .stat{border-radius:14px;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.14)}
+:is(.painel,.tema-v4) .stat b{color:#fff}
 
-.painel main{position:relative;z-index:1}
-.painel .grid{gap:18px;padding-top:12px}
-.painel .card{border-radius:22px;padding:20px;gap:16px;
+:is(.painel,.tema-v4) main{position:relative;z-index:1}
+:is(.painel,.tema-v4) .grid{gap:18px;padding-top:12px}
+:is(.painel,.tema-v4) .card{border-radius:22px;padding:20px;gap:16px;
   transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
   animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
 @keyframes rise{from{opacity:0;translate:0 24px}}
-.painel .card::before{display:none}
-.painel .card.hover{transition:transform .1s linear,border-color .3s,box-shadow .3s;border-color:rgba(255,255,255,.28);
+:is(.painel,.tema-v4) .card::before{display:none}
+:is(.painel,.tema-v4) .card.hover{transition:transform .1s linear,border-color .3s,box-shadow .3s;border-color:rgba(255,255,255,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 30px 70px -26px rgba(0,0,0,.9),0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent),0 18px 60px -30px var(--c)}
-.painel .card-sheen{position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
+:is(.painel,.tema-v4) .card-sheen{position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
   background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 60%)}
-.painel .card.hover .card-sheen{opacity:1}
-.painel .avatar{border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));
+:is(.painel,.tema-v4) .card.hover .card-sheen{opacity:1}
+:is(.painel,.tema-v4) .avatar{border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -8px var(--c)}
-.painel .card small{color:rgba(255,255,255,.6)}
-.painel .pill{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.1)}
-.painel .btn{border-radius:14px}
-.painel .btn.v4{background:linear-gradient(180deg,#ff2a35,var(--v4) 55%,#c40712);border:1px solid rgba(255,255,255,.18);color:#fff;
+:is(.painel,.tema-v4) .card small{color:rgba(255,255,255,.6)}
+:is(.painel,.tema-v4) .pill{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.1)}
+:is(.painel,.tema-v4) .btn{border-radius:14px}
+:is(.painel,.tema-v4) .btn.v4{background:linear-gradient(180deg,#ff2a35,var(--v4) 55%,#c40712);border:1px solid rgba(255,255,255,.18);color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px -10px rgba(229,9,21,.9)}
-.painel .btn.v4:hover{filter:brightness(1.08)}
-.painel .glass-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;
+:is(.painel,.tema-v4) .btn.v4:hover{filter:brightness(1.08)}
+:is(.painel,.tema-v4) .glass-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.painel .glass-btn:hover{background:rgba(255,255,255,.12)}
-.painel .credit{position:relative;z-index:1;padding-top:8px}
-@media (prefers-reduced-motion:reduce){.painel *,.painel *::before,.painel *::after{animation:none!important;transition:none!important}}
+:is(.painel,.tema-v4) .glass-btn:hover{background:rgba(255,255,255,.12)}
+:is(.painel,.tema-v4) .credit{position:relative;z-index:1;padding-top:8px}
+@media (prefers-reduced-motion:reduce){:is(.painel,.tema-v4) *,:is(.painel,.tema-v4) *::before,:is(.painel,.tema-v4) *::after{animation:none!important;transition:none!important}}
+
+/* páginas de cliente com o visual V4 (tema: "v4" no dados.js) */
+.tema-v4 .hero{padding:48px 0 24px}
+.tema-v4 .hero h1{font-size:clamp(40px,9vw,72px);line-height:.95;letter-spacing:-.035em}
+.tema-v4 .hero p{color:rgba(255,255,255,.62)}
+.tema-v4 .eyebrow{color:#fff;opacity:.8}
+.tema-v4 .eyebrow::before{background:var(--v4);height:3px}
+.tema-v4 .coluna-titulo::after{background:linear-gradient(90deg,rgba(229,9,21,.6),transparent)}
+.tema-v4 .kv-media{border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.14),0 28px 70px -28px rgba(0,0,0,.9)}
+.tema-v4 .kv-tilt.hover .kv-media{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 40px 90px -30px rgba(0,0,0,.95),0 24px 80px -34px var(--v4)}
+.tema-v4 .credit{position:relative;z-index:1}
+.tema-v4 .c2{display:none}
