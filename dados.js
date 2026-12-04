@@ -22,18 +22,6 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
-    "slug": "vloca",
-    "nome": "Vloca",
-    "cor": "#E4572E",
-    "status": "aprovacao",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
     "slug": "new-safes",
     "nome": "New Safes",
     "cor": "#1F4E9C",
@@ -89,6 +77,18 @@ window.CLIENTES = [
           "stories-01.jpg"
         ]
       }
+    ]
+  },
+  {
+    "slug": "vloca",
+    "nome": "Vloca",
+    "cor": "#E4572E",
+    "status": "enviar",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
     ]
   }
 ];
