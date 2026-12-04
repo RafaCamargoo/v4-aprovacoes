@@ -7,7 +7,7 @@
      - slug: nome da pasta em /clientes/
      - nome: nome do cliente
      - cor: cor de destaque da página do cliente
-     - status: "aguardando" | "aprovado" | "ajustes" (aparece só no painel)
+     - status: coluna no painel: "enviar" | "aprovacao" | "aprovado"
      - campanha (opcional): nome da aprovação, aparece no topo da página
      - texto (opcional): frase de apoio abaixo do nome do cliente
      - tema (opcional): "v4" usa o visual da V4 (vermelho, 3D e vidro)
@@ -21,18 +21,6 @@ window.CONFIG = {
 };
 
 window.CLIENTES = [
-  {
-    "slug": "vloca",
-    "nome": "Vloca",
-    "cor": "#E4572E",
-    "status": "aguardando",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
   {
     "slug": "new-safes",
     "nome": "New Safes",
@@ -89,6 +77,18 @@ window.CLIENTES = [
           "stories-01.jpg"
         ]
       }
+    ]
+  },
+  {
+    "slug": "vloca",
+    "nome": "Vloca",
+    "cor": "#E4572E",
+    "status": "enviar",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
     ]
   }
 ];
