@@ -22,6 +22,18 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "global-cotton",
+    "nome": "Global Cotton",
+    "cor": "#2A8FD8",
+    "status": "aprovacao",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
     "slug": "vitoria-trofeus",
     "nome": "Vitória Troféus",
     "cor": "#C8202A",
@@ -60,18 +72,6 @@ window.CLIENTES = [
     "nome": "Vloca",
     "cor": "#E4572E",
     "status": "enviar",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "global-cotton",
-    "nome": "Global Cotton",
-    "cor": "#2A8FD8",
-    "status": "aprovado",
     "natal": [
       "natal-01.jpg"
     ],
