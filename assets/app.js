@@ -19,41 +19,59 @@
 
   /* ================= PAINEL (index principal) ================= */
   function renderPainel(root) {
+    document.body.classList.add("painel");
     const base = location.href.replace(/index\.html.*$/, "").replace(/[?#].*$/, "").replace(/\/?$/, "/");
     const total = CLIENTES.length;
     const cont = (s) => CLIENTES.filter((c) => c.status === s).length;
+    const camadas = Array.from({ length: 14 }, (_, i) => `<span class="tile-layer" style="--z:${-(i + 1) * 2.2}px"></span>`).join("");
+    const cubo = (cls) => `<div class="cube ${cls}"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
 
     root.innerHTML = `
-      <header class="hero"><div class="wrap">
-        <span class="eyebrow">V4 Company · Design</span>
-        <h1>Painel de aprovações</h1>
-        <p>Abra a página de cada cliente ou copie o link para enviar. O status é atualizado no arquivo <code>dados.js</code>.</p>
-        <div class="stats">
-          <div class="stat"><b>${total}</b>páginas</div>
-          <div class="stat"><b>${cont("aguardando")}</b>aguardando</div>
-          <div class="stat"><b>${cont("aprovado")}</b>aprovados</div>
-          <div class="stat"><b>${cont("ajustes")}</b>com ajustes</div>
+      <div class="p-bg" aria-hidden="true">
+        <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+        <div class="floor"></div>
+        ${cubo("c1")}${cubo("c2")}${cubo("c3")}
+      </div>
+      <header class="p-hero"><div class="wrap p-hero-in">
+        <div class="p-hero-txt">
+          <span class="eyebrow">V4 Company · Design</span>
+          <h1>Painel de<br>aprovações</h1>
+          <p>Abra a página de cada cliente ou copie o link para enviar. O status é atualizado no arquivo <code>dados.js</code>.</p>
+          <div class="stats">
+            <div class="stat glass"><b>${total}</b>páginas</div>
+            <div class="stat glass"><b>${cont("aguardando")}</b>aguardando</div>
+            <div class="stat glass"><b>${cont("aprovado")}</b>aprovados</div>
+            <div class="stat glass"><b>${cont("ajustes")}</b>com ajustes</div>
+          </div>
+        </div>
+        <div class="logo3d" aria-hidden="true">
+          <div class="tile">
+            ${camadas}
+            <span class="tile-front"><img src="assets/v4.png" alt=""><span class="tile-glare"></span></span>
+          </div>
+          <span class="tile-shadow"></span>
         </div>
       </div></header>
       <main class="wrap"><div class="grid">
-        ${CLIENTES.map((c) => {
-          const gs = gruposDe(c);
-          const n = gs.reduce((t, g) => t + g.arquivos.length, 0);
+        ${CLIENTES.map((c, i) => {
+          const n = gruposDe(c).reduce((t, g) => t + g.arquivos.length, 0);
           const url = base + "clientes/" + c.slug + "/";
           return `
-          <article class="card" style="--c:${esc(c.cor || "#D9B45A")}">
+          <article class="card glass" style="--c:${esc(c.cor || "#E50915")};--i:${i}">
+            <span class="card-sheen"></span>
             <div class="card-top">
               <div class="avatar">${esc(iniciais(c.nome))}</div>
               <div><h2>${esc(c.nome)}</h2><small>${esc(c.campanha || CFG.campanha || "")} · ${n} arte${n === 1 ? "" : "s"}</small></div>
             </div>
             <span class="pill ${esc(c.status)}">${esc(STATUS[c.status] || c.status)}</span>
             <div class="card-actions">
-              <a class="btn primary" href="clientes/${esc(c.slug)}/index.html">Abrir</a>
-              <button class="btn" data-copy="${esc(url)}">Copiar link</button>
+              <a class="btn v4" href="clientes/${esc(c.slug)}/index.html">Abrir</a>
+              <button class="btn glass-btn" data-copy="${esc(url)}">Copiar link</button>
             </div>
           </article>`;
         }).join("")}
-      </div></main>`;
+      </div></main>
+      <p class="credit">V4 Company · Design</p>`;
 
     root.addEventListener("click", (e) => {
       const b = e.target.closest("[data-copy]");
@@ -62,6 +80,39 @@
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
         .then(() => toast("Link copiado ✓"))
         .catch(() => toast(url));
+    });
+
+    const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduz || !mouse) return;
+
+    // logo 3D e cubos seguem o mouse
+    const docEl = document.documentElement;
+    let raf = 0;
+    window.addEventListener("pointermove", (e) => {
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        docEl.style.setProperty("--px", x.toFixed(3));
+        docEl.style.setProperty("--py", y.toFixed(3));
+      });
+    }, { passive: true });
+
+    // reflexo de vidro que acompanha o cursor em cada card
+    root.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        card.style.setProperty("--rx", ((0.5 - py) * 6).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((px - 0.5) * 8).toFixed(2) + "deg");
+        card.classList.add("hover");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("hover");
+        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+      });
     });
   }
 
