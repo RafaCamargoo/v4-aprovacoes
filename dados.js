@@ -22,6 +22,18 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "new-safes",
+    "nome": "New Safes",
+    "cor": "#1F4E9C",
+    "status": "aprovacao",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
     "slug": "global-cotton",
     "nome": "Global Cotton",
     "cor": "#2A8FD8",
@@ -65,18 +77,6 @@ window.CLIENTES = [
           "stories-01.jpg"
         ]
       }
-    ]
-  },
-  {
-    "slug": "new-safes",
-    "nome": "New Safes",
-    "cor": "#1F4E9C",
-    "status": "enviar",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
     ]
   },
   {
