@@ -21,10 +21,9 @@
   function renderPainel(root) {
     document.body.classList.add("painel");
     const base = location.href.replace(/index\.html.*$/, "").replace(/[?#].*$/, "").replace(/\/?$/, "/");
-    const total = CLIENTES.length;
-    const cont = (s) => CLIENTES.filter((c) => c.status === s).length;
     const camadas = Array.from({ length: 14 }, (_, i) => `<span class="tile-layer" style="--z:${-(i + 1) * 2.2}px"></span>`).join("");
     const cubo = (cls) => `<div class="cube ${cls}"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+    const lixeira = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>';
 
     root.innerHTML = `
       <div class="p-bg" aria-hidden="true">
@@ -36,13 +35,9 @@
         <div class="p-hero-txt">
           <span class="eyebrow">V4 Company · Design</span>
           <h1>Painel de<br>aprovações</h1>
-          <p>Abra a página de cada cliente ou copie o link para enviar. O status é atualizado no arquivo <code>dados.js</code>.</p>
-          <div class="stats">
-            <div class="stat glass"><b>${total}</b>páginas</div>
-            <div class="stat glass"><b>${cont("aguardando")}</b>aguardando</div>
-            <div class="stat glass"><b>${cont("aprovado")}</b>aprovados</div>
-            <div class="stat glass"><b>${cont("ajustes")}</b>com ajustes</div>
-          </div>
+          <p>Abra a página de cada cliente ou copie o link para enviar. Crie uma página nova ou exclua as que já foram aprovadas.</p>
+          <div class="stats" id="stats"></div>
+          <button class="btn v4 btn-nova" type="button" data-nova>+ Nova página</button>
         </div>
         <div class="logo3d" aria-hidden="true">
           <div class="tile">
@@ -52,41 +47,68 @@
           <span class="tile-shadow"></span>
         </div>
       </div></header>
-      <main class="wrap"><div class="grid">
-        ${CLIENTES.map((c, i) => {
-          const n = gruposDe(c).reduce((t, g) => t + g.arquivos.length, 0);
-          const url = base + "clientes/" + c.slug + "/";
-          return `
-          <article class="card glass" style="--c:${esc(c.cor || "#E50915")};--i:${i}">
-            <span class="card-sheen"></span>
-            <div class="card-top">
-              <div class="avatar">${esc(iniciais(c.nome))}</div>
-              <div><h2>${esc(c.nome)}</h2><small>${esc(c.campanha || CFG.campanha || "")} · ${n} arte${n === 1 ? "" : "s"}</small></div>
-            </div>
-            <span class="pill ${esc(c.status)}">${esc(STATUS[c.status] || c.status)}</span>
-            <div class="card-actions">
-              <a class="btn v4" href="clientes/${esc(c.slug)}/index.html">Abrir</a>
-              <button class="btn glass-btn" data-copy="${esc(url)}">Copiar link</button>
-            </div>
-          </article>`;
-        }).join("")}
-      </div></main>
+      <main class="wrap"><div class="grid" id="grid"></div></main>
       <p class="credit">V4 Company · Design</p>`;
+
+    const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const efeitos = mouse && !reduz;
+
+    function desenhar() {
+      const cont = (s) => CLIENTES.filter((c) => c.status === s).length;
+      root.querySelector("#stats").innerHTML = `
+        <div class="stat glass"><b>${CLIENTES.length}</b>páginas</div>
+        <div class="stat glass"><b>${cont("aguardando")}</b>aguardando</div>
+        <div class="stat glass"><b>${cont("aprovado")}</b>aprovados</div>
+        <div class="stat glass"><b>${cont("ajustes")}</b>com ajustes</div>`;
+      const grid = root.querySelector("#grid");
+      grid.innerHTML = CLIENTES.length ? CLIENTES.map((c, i) => {
+        const n = gruposDe(c).reduce((t, g) => t + g.arquivos.length, 0);
+        const url = base + "clientes/" + c.slug + "/";
+        return `
+        <article class="card glass ${c._nova ? "is-new" : ""}" style="--c:${esc(c.cor || "#E50915")};--i:${i}">
+          <span class="card-sheen"></span>
+          <button class="card-del" type="button" data-excluir="${esc(c.slug)}" aria-label="Excluir página ${esc(c.nome)}" title="Excluir página">${lixeira}</button>
+          <div class="card-top">
+            <div class="avatar">${esc(iniciais(c.nome))}</div>
+            <div><h2>${esc(c.nome)}</h2><small>${esc(c.campanha || CFG.campanha || "")} · ${n} arte${n === 1 ? "" : "s"}</small></div>
+          </div>
+          <span class="pill ${esc(c._nova ? "publicando" : c.status)}">${c._nova ? "Publicando… (~1 min)" : esc(STATUS[c.status] || c.status)}</span>
+          <div class="card-actions">
+            <a class="btn v4" href="clientes/${esc(c.slug)}/index.html">Abrir</a>
+            <button class="btn glass-btn" type="button" data-copy="${esc(url)}">Copiar link</button>
+          </div>
+        </article>`;
+      }).join("") : `<div class="vazio glass"><b>Nenhuma página por aqui.</b><span>Clique em “Nova página” para criar a primeira.</span></div>`;
+
+      if (efeitos) grid.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          card.style.setProperty("--rx", ((0.5 - py) * 6).toFixed(2) + "deg");
+          card.style.setProperty("--ry", ((px - 0.5) * 8).toFixed(2) + "deg");
+          card.classList.add("hover");
+        });
+        card.addEventListener("pointerleave", () => {
+          card.classList.remove("hover");
+          card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+        });
+      });
+    }
+    desenhar();
 
     root.addEventListener("click", (e) => {
       const b = e.target.closest("[data-copy]");
       if (!b) return;
-      const url = b.dataset.copy;
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
-        .then(() => toast("Link copiado ✓"))
-        .catch(() => toast(url));
+      copiar(b.dataset.copy);
     });
 
-    const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (reduz || !mouse) return;
+    // o admin.js usa isto para atualizar o painel sem recarregar
+    window.V4Painel = { clientes: CLIENTES, desenhar, toast, esc, base, copiar };
 
-    // logo 3D e cubos seguem o mouse
+    if (!efeitos) return;
     const docEl = document.documentElement;
     let raf = 0;
     window.addEventListener("pointermove", (e) => {
@@ -97,23 +119,12 @@
         docEl.style.setProperty("--py", y.toFixed(3));
       });
     }, { passive: true });
+  }
 
-    // reflexo de vidro que acompanha o cursor em cada card
-    root.querySelectorAll(".card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-        card.style.setProperty("--rx", ((0.5 - py) * 6).toFixed(2) + "deg");
-        card.style.setProperty("--ry", ((px - 0.5) * 8).toFixed(2) + "deg");
-        card.classList.add("hover");
-      });
-      card.addEventListener("pointerleave", () => {
-        card.classList.remove("hover");
-        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
-      });
-    });
+  function copiar(url) {
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(() => toast("Link copiado ✓"))
+      .catch(() => toast(url));
   }
 
   /* ================= PÁGINA DO CLIENTE ================= */
