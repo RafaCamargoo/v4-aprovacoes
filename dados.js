@@ -1,8 +1,11 @@
 /* =========================================================
-   DADOS DO PROJETO — é só editar este arquivo
+   DADOS DO PROJETO
    ---------------------------------------------------------
-   • Para cada cliente:
+   Este arquivo é atualizado pelo painel (Nova página / Excluir),
+   mas também pode ser editado à mão.
+   • Para cada página:
      - slug: nome da pasta em /clientes/
+     - nome: nome do cliente
      - cor: cor de destaque da página do cliente
      - status: "aguardando" | "aprovado" | "ajustes" (aparece só no painel)
      - campanha (opcional): nome da aprovação, aparece no topo da página
@@ -11,64 +14,81 @@
      - grupos: colunas lado a lado, cada uma com um título e a lista de
        arquivos dentro de /clientes/<slug>/kvs/
        (as páginas de Natal usam o atalho natal / anoNovo)
-       Se o arquivo ainda não existir, a página mostra um espaço reservado.
    ========================================================= */
 
 window.CONFIG = {
-  campanha: "Natal & Ano Novo 2026" // campanha padrão de quem não define a sua
+  "campanha": "Natal & Ano Novo 2026"
 };
 
 window.CLIENTES = [
   {
-    slug: "vloca",
-    nome: "Vloca",
-    cor: "#E4572E",
-    status: "aguardando",
-    natal: ["natal-01.jpg"],
-    anoNovo: ["ano-novo-01.jpg"]
+    "slug": "vloca",
+    "nome": "Vloca",
+    "cor": "#E4572E",
+    "status": "aguardando",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   },
   {
-    slug: "new-safes",
-    nome: "New Safes",
-    cor: "#1F4E9C",
-    status: "aguardando",
-    natal: ["natal-01.jpg"],
-    anoNovo: ["ano-novo-01.jpg"]
+    "slug": "new-safes",
+    "nome": "New Safes",
+    "cor": "#1F4E9C",
+    "status": "aguardando",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   },
   {
-    slug: "natuclean",
-    nome: "Natuclean",
-    cor: "#4CAF32",
-    status: "aguardando",
-    natal: ["natal-01.jpg"],
-    anoNovo: ["ano-novo-01.jpg"]
+    "slug": "global-cotton",
+    "nome": "Global Cotton",
+    "cor": "#2A8FD8",
+    "status": "aguardando",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   },
   {
-    slug: "global-cotton",
-    nome: "Global Cotton",
-    cor: "#2A8FD8",
-    status: "aguardando",
-    natal: ["natal-01.jpg"],
-    anoNovo: ["ano-novo-01.jpg"]
+    "slug": "vitoria-trofeus",
+    "nome": "Vitória Troféus",
+    "cor": "#C8202A",
+    "status": "aguardando",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   },
   {
-    slug: "vitoria-trofeus",
-    nome: "Vitória Troféus",
-    cor: "#C8202A",
-    status: "aguardando",
-    natal: ["natal-01.jpg"],
-    anoNovo: ["ano-novo-01.jpg"]
-  },
-  {
-    slug: "new-safes-ferias-coletivas",
-    nome: "New Safes",
-    cor: "#1F4E9C",
-    tema: "v4",
-    status: "aguardando",
-    campanha: "Pedidos até 08/12",
-    grupos: [
-      { titulo: "Feed", arquivos: ["feed-01.jpg"] },
-      { titulo: "Stories", arquivos: ["stories-01.jpg"] }
+    "slug": "new-safes-ferias-coletivas",
+    "nome": "New Safes",
+    "cor": "#1F4E9C",
+    "tema": "v4",
+    "status": "aguardando",
+    "campanha": "Pedidos até 08/12",
+    "grupos": [
+      {
+        "titulo": "Feed",
+        "arquivos": [
+          "feed-01.jpg"
+        ]
+      },
+      {
+        "titulo": "Stories",
+        "arquivos": [
+          "stories-01.jpg"
+        ]
+      }
     ]
   }
 ];
