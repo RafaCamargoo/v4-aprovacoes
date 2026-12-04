@@ -74,7 +74,7 @@ window.CLIENTES = [
     "nome": "New Safes",
     "cor": "#1F4E9C",
     "tema": "v4",
-    "status": "aguardando",
+    "status": "aprovado",
     "campanha": "Pedidos até 08/12",
     "grupos": [
       {
