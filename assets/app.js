@@ -4,6 +4,11 @@
   const STATUS = { aguardando: "Aguardando aprovação", aprovado: "Aprovado", ajustes: "Ajustes pedidos" };
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // grupos da página: usa "grupos" se existir; senão, natal / anoNovo
+  const gruposDe = (c) => (c.grupos || [
+    { titulo: "Natal", arquivos: c.natal || [] },
+    { titulo: "Ano Novo", arquivos: c.anoNovo || [] }
+  ]).filter((g) => (g.arquivos || []).length);
   const iniciais = (nome) => nome.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   function toast(msg) {
     let t = document.querySelector(".toast");
@@ -20,11 +25,11 @@
 
     root.innerHTML = `
       <header class="hero"><div class="wrap">
-        <span class="eyebrow">Painel de aprovações</span>
-        <h1>KVs de ${esc(CFG.campanha || "Natal & Ano Novo")}</h1>
+        <span class="eyebrow">V4 Company · Design</span>
+        <h1>Painel de aprovações</h1>
         <p>Abra a página de cada cliente ou copie o link para enviar. O status é atualizado no arquivo <code>dados.js</code>.</p>
         <div class="stats">
-          <div class="stat"><b>${total}</b>clientes</div>
+          <div class="stat"><b>${total}</b>páginas</div>
           <div class="stat"><b>${cont("aguardando")}</b>aguardando</div>
           <div class="stat"><b>${cont("aprovado")}</b>aprovados</div>
           <div class="stat"><b>${cont("ajustes")}</b>com ajustes</div>
@@ -32,13 +37,14 @@
       </div></header>
       <main class="wrap"><div class="grid">
         ${CLIENTES.map((c) => {
-          const n = (c.natal || []).length + (c.anoNovo || []).length;
+          const gs = gruposDe(c);
+          const n = gs.reduce((t, g) => t + g.arquivos.length, 0);
           const url = base + "clientes/" + c.slug + "/";
           return `
           <article class="card" style="--c:${esc(c.cor || "#D9B45A")}">
             <div class="card-top">
               <div class="avatar">${esc(iniciais(c.nome))}</div>
-              <div><h2>${esc(c.nome)}</h2><small>${n} KV${n === 1 ? "" : "s"} · Natal e Ano Novo</small></div>
+              <div><h2>${esc(c.nome)}</h2><small>${esc(c.campanha || CFG.campanha || "")} · ${n} arte${n === 1 ? "" : "s"}</small></div>
             </div>
             <span class="pill ${esc(c.status)}">${esc(STATUS[c.status] || c.status)}</span>
             <div class="card-actions">
@@ -65,12 +71,10 @@
     if (!c) { root.innerHTML = '<div class="wrap hero"><h1>Página não encontrada</h1></div>'; return; }
     const cor = c.cor || "#D9B45A";
     document.documentElement.style.setProperty("--accent", cor);
-    document.title = c.nome + " · KVs " + (CFG.campanha || "Natal & Ano Novo");
+    document.title = c.nome + " · " + (c.campanha || CFG.campanha || "Aprovação");
 
-    const grupos = [
-      { id: "natal", titulo: "Natal", arquivos: c.natal || [] },
-      { id: "ano-novo", titulo: "Ano Novo", arquivos: c.anoNovo || [] }
-    ].filter((g) => g.arquivos.length);
+    const grupos = gruposDe(c).map((g, i) => ({ ...g, id: "g" + (i + 1) }));
+    const campanha = c.campanha || CFG.campanha || "Aprovação";
 
     const kvHTML = (g, arq, i) => {
       const id = g.titulo + " " + String(i + 1).padStart(2, "0");
@@ -90,15 +94,15 @@
     root.innerHTML = `
       <div class="spot" aria-hidden="true"></div>
       <header class="hero"><div class="wrap">
-        <span class="eyebrow">${esc(CFG.campanha || "Natal & Ano Novo")}</span>
+        <span class="eyebrow">${esc(campanha)}</span>
         <h1>${esc(c.nome)}</h1>
-        <p>Confira as artes de fim de ano preparadas para vocês. Clique em uma arte para ver em tamanho maior.</p>
+        <p>${esc(c.texto || "Confira as artes preparadas para vocês. Clique em uma arte para ver em tamanho maior.")}</p>
       </div></header>
       <main class="wrap">
         <div class="colunas cols-${grupos.length}">
           ${grupos.map((g, gi) => `
             <section class="coluna" id="${g.id}" style="--gd:${gi * 180}ms">
-              <h2 class="coluna-titulo">${g.titulo}</h2>
+              <h2 class="coluna-titulo">${esc(g.titulo)}</h2>
               <div class="coluna-kvs">${g.arquivos.map((a, i) => kvHTML(g, a, i)).join("")}</div>
             </section>`).join("")}
         </div>

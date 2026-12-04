@@ -5,12 +5,16 @@
      - slug: nome da pasta em /clientes/
      - cor: cor de destaque da página do cliente
      - status: "aguardando" | "aprovado" | "ajustes" (aparece só no painel)
-     - natal / anoNovo: lista de arquivos dentro de /clientes/<slug>/kvs/
+     - campanha (opcional): nome da aprovação, aparece no topo da página
+     - texto (opcional): frase de apoio abaixo do nome do cliente
+     - grupos: colunas lado a lado, cada uma com um título e a lista de
+       arquivos dentro de /clientes/<slug>/kvs/
+       (as páginas de Natal usam o atalho natal / anoNovo)
        Se o arquivo ainda não existir, a página mostra um espaço reservado.
    ========================================================= */
 
 window.CONFIG = {
-  campanha: "Natal & Ano Novo 2026"
+  campanha: "Natal & Ano Novo 2026" // campanha padrão de quem não define a sua
 };
 
 window.CLIENTES = [
@@ -53,5 +57,16 @@ window.CLIENTES = [
     status: "aguardando",
     natal: ["natal-01.jpg"],
     anoNovo: ["ano-novo-01.jpg"]
+  },
+  {
+    slug: "new-safes-ferias-coletivas",
+    nome: "New Safes",
+    cor: "#1F4E9C",
+    status: "aguardando",
+    campanha: "Pedidos até 08/12",
+    grupos: [
+      { titulo: "Feed", arquivos: ["feed-01.jpg"] },
+      { titulo: "Stories", arquivos: ["stories-01.jpg"] }
+    ]
   }
 ];
