@@ -58,7 +58,7 @@ const CABECALHO = `/* =========================================================
      - slug: nome da pasta em /clientes/
      - nome: nome do cliente
      - cor: cor de destaque da página do cliente
-     - status: "aguardando" | "aprovado" | "ajustes" (aparece só no painel)
+     - status: coluna no painel: "enviar" | "aprovacao" | "aprovado"
      - campanha (opcional): nome da aprovação, aparece no topo da página
      - texto (opcional): frase de apoio abaixo do nome do cliente
      - tema (opcional): "v4" usa o visual da V4 (vermelho, 3D e vidro)
@@ -84,11 +84,21 @@ function gerarDados({ config, clientes }) {
 /* Faz um único commit. montar(dados, arvore) altera "dados" e devolve
    entradas extras da árvore (arquivos novos ou apagados). */
 async function commit(mensagem, montar) {
+  // tenta de novo se outro commit entrou no meio (ex.: dois cards movidos em sequência)
+  for (let tentativa = 1; ; tentativa++) {
+    try { return await commitUmaVez(mensagem, montar); }
+    catch (e) {
+      if ((e.status === 409 || e.status === 422) && tentativa < 4) { await new Promise((r) => setTimeout(r, 300 * tentativa)); continue; }
+      throw e;
+    }
+  }
+}
+
+async function commitUmaVez(mensagem, montar) {
   const ref = await gh(`/git/ref/heads/${BRANCH}`);
   const head = ref.object.sha;
   const c = await gh(`/git/commits/${head}`);
-  const arq = await gh(`/contents/dados.js?ref=${head}`);
-  const dados = lerDadosTexto(Buffer.from(arq.content, "base64").toString("utf8"));
+  const dados = await lerDadosDoCommit(head);
   const arvore = async () => (await gh(`/git/trees/${c.tree.sha}?recursive=1`)).tree || [];
   const entradas = await montar(dados, arvore);
   entradas.push({ path: "dados.js", mode: "100644", type: "blob", content: gerarDados(dados) });
@@ -96,6 +106,11 @@ async function commit(mensagem, montar) {
   const novo = await gh(`/git/commits`, { method: "POST", body: JSON.stringify({ message: mensagem, tree: tree.sha, parents: [head] }) });
   await gh(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: novo.sha }) });
   return novo.sha;
+}
+
+async function lerDadosDoCommit(ref) {
+  const arq = await gh(`/contents/dados.js?ref=${encodeURIComponent(ref)}`);
+  return lerDadosTexto(Buffer.from(arq.content, "base64").toString("utf8"));
 }
 
 const slugify = (t) => String(t || "")
@@ -133,4 +148,4 @@ function falha(res, e) {
   res.status(500).json({ erro: msg });
 }
 
-module.exports = { gh, autorizar, commit, slugify, paginaHTML, falha, lerDadosTexto, gerarDados };
+module.exports = { gh, autorizar, commit, lerDadosDoCommit, BRANCH, slugify, paginaHTML, falha, lerDadosTexto, gerarDados };

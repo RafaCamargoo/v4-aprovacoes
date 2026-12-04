@@ -1,3 +1,4 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "ignoreCommand": "git log -1 --pretty=%s | grep -q '^\\[status\\]' && exit 0 || exit 1"
 }

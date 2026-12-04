@@ -218,7 +218,7 @@
           salvarSenha(senha, form.lembrar.checked);
 
           P().clientes.push({
-            slug: r.slug, nome, cor: dados.cor, status: "aguardando", campanha: dados.campanha || undefined,
+            slug: r.slug, nome, cor: dados.cor, status: "enviar", campanha: dados.campanha || undefined,
             grupos: grupos.map((g) => ({ titulo: g.titulo, arquivos: g.arquivos.map((_, i) => String(i)) })), _nova: true
           });
           P().desenhar();
@@ -250,6 +250,61 @@
       box.querySelector("[data-copiar]").addEventListener("click", () => P().copiar(url));
     });
   }
+
+  /* ---------- senha avulsa (usada ao mover cards) ---------- */
+  function pedirSenha() {
+    return new Promise((ok) => {
+      let resp = null;
+      abrir(`
+        <form class="m-form" novalidate>
+          <h3>Senha do painel</h3>
+          <p class="m-sub">Para salvar a nova posição dos cards, digite a senha do painel.</p>
+          ${campoSenha()}
+          <div class="m-acoes">
+            <button type="button" class="btn glass-btn" data-fechar>Cancelar</button>
+            <button type="submit" class="btn v4">Salvar</button>
+          </div>
+        </form>`, (box) => {
+        const form = box.querySelector("form");
+        const obs = new MutationObserver(() => { if (!form.isConnected) { obs.disconnect(); ok(resp); } });
+        obs.observe(document.body, { childList: true });
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.senha.value) return;
+          resp = form.senha.value; salvarSenha(resp, form.lembrar.checked); fechar();
+        });
+      });
+    });
+  }
+
+  /* ---------- salvar a coluna de um card (fila, um por vez) ---------- */
+  let fila = Promise.resolve(), pendentes = 0;
+  const sync = (estado, txt) => {
+    const s = document.getElementById("sync"); if (!s) return;
+    s.dataset.estado = estado; s.textContent = txt;
+    clearTimeout(sync.t);
+    if (estado === "ok") sync.t = setTimeout(() => { s.textContent = ""; s.dataset.estado = ""; }, 2200);
+  };
+  let senhaSessao = "";
+  function salvarStatus(slug, status, antes, reverter) {
+    pendentes++; sync("salvando", "Salvando…");
+    fila = fila.then(async () => {
+      try {
+        let senha = lerSenha() || senhaSessao;
+        if (!senha) senha = senhaSessao = (await pedirSenha()) || "";
+        if (!senha) throw Object.assign(new Error("Movimento não salvo: senha não informada."), { status: 401 });
+        await post("api/status/", { senha, slug, status, antes });
+        if (--pendentes === 0) sync("ok", "Salvo ✓");
+      } catch (err) {
+        pendentes--;
+        if (err.status === 401) { salvarSenha("", false); senhaSessao = ""; }
+        sync("erro", "Não salvo");
+        P().toast(err.message);
+        reverter();
+      }
+    });
+  }
+  window.V4Admin = { salvarStatus };
 
   document.addEventListener("click", (e) => {
     if (!P()) return;

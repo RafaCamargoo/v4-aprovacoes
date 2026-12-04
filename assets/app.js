@@ -1,8 +1,7 @@
 (function () {
   const CFG = window.CONFIG || {};
   const CLIENTES = window.CLIENTES || [];
-  const STATUS = { aguardando: "Aguardando aprovação", aprovado: "Aprovado", ajustes: "Ajustes pedidos" };
-
+  
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // grupos da página: usa "grupos" se existir; senão, natal / anoNovo
   const gruposDe = (c) => (c.grupos || [
@@ -35,9 +34,13 @@
         <div class="p-hero-txt">
           <span class="eyebrow">V4 Company · Design</span>
           <h1>Painel de<br>aprovações</h1>
-          <p>Abra a página de cada cliente ou copie o link para enviar. Crie uma página nova ou exclua as que já foram aprovadas.</p>
+          <p>Arraste os cards entre as colunas para acompanhar cada aprovação. Abra a página do cliente, copie o link para enviar ou crie uma página nova.</p>
           <div class="stats" id="stats"></div>
-          <button class="btn v4 btn-nova" type="button" data-nova>+ Nova página</button>
+          <div class="hero-acoes">
+            <button class="btn v4 btn-nova" type="button" data-nova>+ Nova página</button>
+            <button class="btn glass-btn btn-som" type="button" data-som aria-pressed="true" title="Ligar ou desligar os sons"></button>
+            <span class="sync" id="sync" aria-live="polite"></span>
+          </div>
         </div>
         <div class="logo3d" aria-hidden="true">
           <div class="tile">
@@ -47,57 +50,47 @@
           <span class="tile-shadow"></span>
         </div>
       </div></header>
-      <main class="wrap"><div class="grid" id="grid"></div></main>
+      <main class="wrap"><div class="quadro" id="quadro"></div></main>
       <p class="credit">V4 Company · Design</p>`;
 
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const efeitos = mouse && !reduz;
+    const Q = window.V4Quadro;
 
-    function desenhar() {
-      const cont = (s) => CLIENTES.filter((c) => c.status === s).length;
+    function estatisticas() {
+      const cont = (id) => CLIENTES.filter((c) => Q.colunaDe(c) === id).length;
       root.querySelector("#stats").innerHTML = `
         <div class="stat glass"><b>${CLIENTES.length}</b>páginas</div>
-        <div class="stat glass"><b>${cont("aguardando")}</b>aguardando</div>
-        <div class="stat glass"><b>${cont("aprovado")}</b>aprovados</div>
-        <div class="stat glass"><b>${cont("ajustes")}</b>com ajustes</div>`;
-      const grid = root.querySelector("#grid");
-      grid.innerHTML = CLIENTES.length ? CLIENTES.map((c, i) => {
-        const n = gruposDe(c).reduce((t, g) => t + g.arquivos.length, 0);
-        const url = base + "clientes/" + c.slug + "/";
-        return `
-        <article class="card glass ${c._nova ? "is-new" : ""}" style="--c:${esc(c.cor || "#E50915")};--i:${i}">
-          <span class="card-sheen"></span>
-          <button class="card-del" type="button" data-excluir="${esc(c.slug)}" aria-label="Excluir página ${esc(c.nome)}" title="Excluir página">${lixeira}</button>
-          <div class="card-top">
-            <div class="avatar">${esc(iniciais(c.nome))}</div>
-            <div><h2>${esc(c.nome)}</h2><small>${esc(c.campanha || CFG.campanha || "")} · ${n} arte${n === 1 ? "" : "s"}</small></div>
-          </div>
-          <span class="pill ${esc(c._nova ? "publicando" : c.status)}">${c._nova ? "Publicando… (~1 min)" : esc(STATUS[c.status] || c.status)}</span>
-          <div class="card-actions">
-            <a class="btn v4" href="clientes/${esc(c.slug)}/index.html">Abrir</a>
-            <button class="btn glass-btn" type="button" data-copy="${esc(url)}">Copiar link</button>
-          </div>
-        </article>`;
-      }).join("") : `<div class="vazio glass"><b>Nenhuma página por aqui.</b><span>Clique em “Nova página” para criar a primeira.</span></div>`;
-
-      if (efeitos) grid.querySelectorAll(".card").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-          card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-          card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-          card.style.setProperty("--rx", ((0.5 - py) * 6).toFixed(2) + "deg");
-          card.style.setProperty("--ry", ((px - 0.5) * 8).toFixed(2) + "deg");
-          card.classList.add("hover");
-        });
-        card.addEventListener("pointerleave", () => {
-          card.classList.remove("hover");
-          card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
-        });
-      });
+        <div class="stat glass"><b>${cont("enviar")}</b>para enviar</div>
+        <div class="stat glass"><b>${cont("aprovacao")}</b>em aprovação</div>
+        <div class="stat glass"><b>${cont("aprovado")}</b>aprovadas</div>`;
     }
+    const ctx = { root, clientes: CLIENTES, esc, iniciais, gruposDe, base, CFG, efeitos, aoMudar: estatisticas };
+    function desenhar() { Q.desenhar(ctx); }
     desenhar();
+
+    // posição mais recente dos cards, direto do GitHub (quando o site está na Vercel)
+    fetch("api/dados/", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j || !Array.isArray(j.clientes) || Q.arrastando()) return;
+        if (JSON.stringify(j.clientes) === JSON.stringify(CLIENTES)) return;
+        CLIENTES.splice(0, CLIENTES.length, ...j.clientes);
+        desenhar();
+      })
+      .catch(() => {});
+
+    const som = root.querySelector("[data-som]");
+    const iconeSom = (on) => {
+      som.setAttribute("aria-pressed", String(on));
+      som.setAttribute("aria-label", on ? "Desligar sons" : "Ligar sons");
+      som.innerHTML = on
+        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Som</span>'
+        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><span>Mudo</span>';
+    };
+    iconeSom(Q.Som.ligado());
+    som.addEventListener("click", () => iconeSom(Q.Som.alternar()));
 
     root.addEventListener("click", (e) => {
       const b = e.target.closest("[data-copy]");

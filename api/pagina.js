@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
       const vistos = new Set();
       entradas.forEach((e) => { if (vistos.has(e.path)) throw new Error("Duas colunas com o mesmo título. Use títulos diferentes."); vistos.add(e.path); });
 
-      const pagina = { slug, nome, cor, status: "aguardando" };
+      const pagina = { slug, nome, cor, status: "enviar" };
       if (campanha) pagina.campanha = campanha;
       if (b.tema === "v4") pagina.tema = "v4";
       pagina.grupos = gruposDados;
