@@ -22,6 +22,18 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "new-safes",
+    "nome": "New Safes",
+    "cor": "#1F4E9C",
+    "status": "aprovacao",
+    "natal": [
+      "natal-motion-v1.mp4"
+    ],
+    "anoNovo": [
+      "ano-novo-motion-v1.mp4"
+    ]
+  },
+  {
     "slug": "vloca",
     "nome": "Vloca",
     "cor": "#E4572E",
@@ -77,18 +89,6 @@ window.CLIENTES = [
           "stories-01.jpg"
         ]
       }
-    ]
-  },
-  {
-    "slug": "new-safes",
-    "nome": "New Safes",
-    "cor": "#1F4E9C",
-    "status": "enviar",
-    "natal": [
-      "natal-motion-v1.mp4"
-    ],
-    "anoNovo": [
-      "ano-novo-motion-v1.mp4"
     ]
   }
 ];
