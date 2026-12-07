@@ -85,10 +85,10 @@ window.CLIENTES = [
     "cor": "#1F4E9C",
     "status": "enviar",
     "natal": [
-      "natal-01.jpg"
+      "natal-motion-v1.mp4"
     ],
     "anoNovo": [
-      "ano-novo-01.jpg"
+      "ano-novo-motion-v1.mp4"
     ]
   }
 ];

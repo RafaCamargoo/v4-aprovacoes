@@ -131,14 +131,29 @@
     const grupos = gruposDe(c).map((g, i) => ({ ...g, id: "g" + (i + 1) }));
     const campanha = c.campanha || CFG.campanha || "Aprovação";
 
+    const ehVideo = (arq) => /\.(mp4|webm|mov)$/i.test(arq);
+    const temVideo = grupos.some((g) => g.arquivos.some(ehVideo));
+    const icSom = (on) => on
+      ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+    const icAmpliar = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+
     const kvHTML = (g, arq, i) => {
       const id = g.titulo + " " + String(i + 1).padStart(2, "0");
+      const midia = ehVideo(arq)
+        ? `<video class="kv-video" src="kvs/${esc(arq)}" poster="kvs/${esc(arq.replace(/\.[^.]+$/, "-capa.jpg"))}"
+                  muted loop playsinline preload="metadata" aria-label="Motion ${esc(id)} – ${esc(c.nome)}"></video>
+           <div class="kv-ctrl">
+             <button type="button" class="kv-btn" data-som aria-label="Ativar som" aria-pressed="false">${icSom(false)}</button>
+             <button type="button" class="kv-btn" data-ampliar aria-label="Ver em tela cheia">${icAmpliar}</button>
+           </div>`
+        : `<img src="kvs/${esc(arq)}" alt="KV ${esc(id)} – ${esc(c.nome)}"
+                 onerror="this.outerHTML='<div class=&quot;placeholder&quot;><div><strong>${esc(id)}</strong><em>Arte em finalização</em></div></div>'">`;
       return `
-      <figure class="kv" style="--d:${i * 120}ms">
+      <figure class="kv${ehVideo(arq) ? " kv-com-video" : ""}" style="--d:${i * 120}ms">
         <div class="kv-tilt">
           <div class="kv-media">
-            <img src="kvs/${esc(arq)}" alt="KV ${esc(id)} – ${esc(c.nome)}"
-                 onerror="this.outerHTML='<div class=&quot;placeholder&quot;><div><strong>${esc(id)}</strong><em>Arte em finalização</em></div></div>'">
+            ${midia}
             <span class="kv-glare"></span>
           </div>
         </div>
@@ -158,7 +173,9 @@
       <header class="hero"><div class="wrap">
         <span class="eyebrow">${esc(campanha)}</span>
         <h1>${esc(c.nome)}</h1>
-        <p>${esc(c.texto || "Confira as artes preparadas para vocês. Clique em uma arte para ver em tamanho maior.")}</p>
+        <p>${esc(c.texto || (temVideo
+          ? "Confira os motions preparados para vocês. Use o botão de som para ouvir, ou abra em tela cheia."
+          : "Confira as artes preparadas para vocês. Clique em uma arte para ver em tamanho maior."))}</p>
       </div></header>
       <main class="wrap">
         <div class="colunas cols-${grupos.length}">
@@ -170,7 +187,7 @@
         </div>
         <p class="credit">V4 Company · Design</p>
       </main>
-      <div class="lightbox" aria-hidden="true"><button aria-label="Fechar">×</button><img alt=""></div>`;
+      <div class="lightbox" aria-hidden="true"><button aria-label="Fechar">×</button><img alt=""><video controls playsinline></video></div>`;
 
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -217,14 +234,57 @@
     }), { threshold: 0.12 });
     root.querySelectorAll(".kv").forEach((k) => io.observe(k));
 
-    // lightbox
+    // vídeos: tocam sem som quando aparecem na tela, pausam fora dela
+    const videos = [...root.querySelectorAll(".kv-video")];
+    if (videos.length) {
+      const vio = new IntersectionObserver((ents) => ents.forEach((en) => {
+        const v = en.target;
+        if (en.isIntersecting && !reduz && !lb.classList.contains("open")) v.play().catch(() => {});
+        else v.pause();
+      }), { threshold: 0.35 });
+      videos.forEach((v) => vio.observe(v));
+    }
+    const marcarSom = (btn, on) => {
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "Desativar som" : "Ativar som");
+      btn.innerHTML = icSom(on);
+    };
+
+    // lightbox (imagem ou vídeo)
     const lb = root.querySelector(".lightbox");
+    const lbImg = lb.querySelector("img"), lbVid = lb.querySelector("video");
+    const fecharLb = () => {
+      if (!lb.classList.contains("open")) return;
+      lb.classList.remove("open", "is-video");
+      lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load();
+      videos.forEach((v) => { const r = v.getBoundingClientRect(); if (!reduz && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
+    };
+    const abrirVideo = (v) => {
+      videos.forEach((x) => x.pause());
+      lbVid.src = v.currentSrc || v.src; lbVid.currentTime = 0; lbVid.muted = false;
+      lb.classList.add("open", "is-video");
+      lbVid.play().catch(() => { lbVid.muted = true; lbVid.play().catch(() => {}); });
+    };
     root.addEventListener("click", (e) => {
+      const som = e.target.closest("[data-som]");
+      if (som) {
+        const v = som.closest(".kv-media").querySelector("video");
+        const ligar = v.muted;
+        videos.forEach((x) => { if (x !== v) { x.muted = true; const b = x.closest(".kv-media").querySelector("[data-som]"); b && marcarSom(b, false); } });
+        v.muted = !ligar;
+        if (ligar) { v.play().catch(() => {}); }
+        marcarSom(som, ligar);
+        return;
+      }
+      const amp = e.target.closest("[data-ampliar]");
+      if (amp) { abrirVideo(amp.closest(".kv-media").querySelector("video")); return; }
+      const vid = e.target.closest(".kv-media video");
+      if (vid) { abrirVideo(vid); return; }
       const img = e.target.closest(".kv-media img");
-      if (img) { lb.querySelector("img").src = img.src; lb.classList.add("open"); return; }
-      if (e.target.closest(".lightbox")) lb.classList.remove("open");
+      if (img) { lbImg.src = img.src; lb.classList.add("open"); return; }
+      if (e.target.closest(".lightbox") && (e.target === lb || e.target.closest(".lightbox > button") || e.target === lbImg)) fecharLb();
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharLb(); });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
