@@ -22,6 +22,28 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "new-safes-ferias-coletivas",
+    "nome": "New Safes",
+    "cor": "#1F4E9C",
+    "tema": "v4",
+    "status": "aprovacao",
+    "campanha": "Pedidos até 08/12",
+    "grupos": [
+      {
+        "titulo": "Feed",
+        "arquivos": [
+          "feed-01.jpg"
+        ]
+      },
+      {
+        "titulo": "Stories",
+        "arquivos": [
+          "stories-01.jpg"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "new-safes",
     "nome": "New Safes",
     "cor": "#1F4E9C",
@@ -67,28 +89,6 @@ window.CLIENTES = [
     ],
     "anoNovo": [
       "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "new-safes-ferias-coletivas",
-    "nome": "New Safes",
-    "cor": "#1F4E9C",
-    "tema": "v4",
-    "status": "aprovado",
-    "campanha": "Pedidos até 08/12",
-    "grupos": [
-      {
-        "titulo": "Feed",
-        "arquivos": [
-          "feed-01.jpg"
-        ]
-      },
-      {
-        "titulo": "Stories",
-        "arquivos": [
-          "stories-01.jpg"
-        ]
-      }
     ]
   }
 ];
