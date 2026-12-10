@@ -16,19 +16,96 @@
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
+  /* ================= TEXTURA DE PONTOS 3D =================
+     Grade de pontinhos no fundo; perto do cursor eles "sobem" e se afastam,
+     como uma lente, ganhando tamanho, brilho, sombra e o vermelho da V4. */
+  function pontos(cv) {
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const GAP = 15, R = 180, BASE = 0.8;
+    let W = 0, H = 0, raf = 0;
+    const alvo = { x: -9999, y: -9999 }, cur = { x: -9999, y: -9999 };
+    let forca = 0, forcaAlvo = 0;
+
+    function tam() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pedir();
+    }
+    const pedir = () => { if (!raf) raf = requestAnimationFrame(desenhar); };
+
+    function desenhar() {
+      raf = 0;
+      cur.x += (alvo.x - cur.x) * 0.16; cur.y += (alvo.y - cur.y) * 0.16;
+      forca += (forcaAlvo - forca) * 0.1;
+      ctx.clearRect(0, 0, W, H);
+      const cols = Math.ceil(W / GAP) + 1, rows = Math.ceil(H / GAP) + 1;
+      const ox = (W - (cols - 1) * GAP) / 2, oy = (H - (rows - 1) * GAP) / 2;
+      const ativo = forca > 0.01, R2 = R * R, perto = [];
+
+      ctx.beginPath();
+      for (let j = 0; j < rows; j++) {
+        const y = oy + j * GAP;
+        for (let i = 0; i < cols; i++) {
+          const x = ox + i * GAP, dx = x - cur.x, dy = y - cur.y, d2 = dx * dx + dy * dy;
+          if (ativo && d2 < R2) perto.push(x, y, dx, dy, Math.sqrt(d2));
+          else ctx.rect(x - BASE, y - BASE, BASE * 2, BASE * 2);
+        }
+      }
+      ctx.fillStyle = "rgba(255,255,255,.12)";
+      ctx.fill();
+
+      // pontos perto do cursor: sombra primeiro, ponto elevado por cima
+      for (let k = 0; k < perto.length; k += 5) {
+        const x = perto[k], y = perto[k + 1], dx = perto[k + 2], dy = perto[k + 3], d = perto[k + 4];
+        const t = 1 - d / R, e = t * t * (3 - 2 * t) * forca;
+        const nx = d ? dx / d : 0, ny = d ? dy / d : 0;
+        const empurra = d * 0.32 * e, sobe = e * 6; // lente: o centro fica, a volta se espalha
+        const px = x + nx * empurra, py = y + ny * empurra - sobe;
+        const r = BASE + e * 2.6;
+        if (e > 0.08) {
+          ctx.fillStyle = `rgba(0,0,0,${(e * 0.45).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(x + nx * empurra * 0.6, y + ny * empurra * 0.6 + sobe * 0.35, r * 1.1, 0, 6.283); ctx.fill();
+        }
+        const verm = Math.max(0, (e - 0.35) / 0.65);
+        const g = Math.round(255 - verm * 230), b = Math.round(255 - verm * 225);
+        ctx.fillStyle = `rgba(255,${g},${b},${(0.12 + e * 0.8).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
+      }
+      if (Math.abs(alvo.x - cur.x) > 0.3 || Math.abs(alvo.y - cur.y) > 0.3 || Math.abs(forcaAlvo - forca) > 0.005) pedir();
+    }
+
+    tam();
+    window.addEventListener("resize", tam);
+    if (reduz) return;
+    // o canvas está levemente ampliado (scale 1.04 no CSS): converte o cursor para a escala dele
+    const conv = (cx, cy) => [W / 2 + (cx - W / 2) / 1.04, H / 2 + (cy - H / 2) / 1.04];
+    window.addEventListener("pointermove", (e) => {
+      [alvo.x, alvo.y] = conv(e.clientX, e.clientY);
+      if (cur.x < -9000) { cur.x = alvo.x; cur.y = alvo.y; }
+      forcaAlvo = 1; pedir();
+    }, { passive: true });
+    window.addEventListener("pointerdown", (e) => { [alvo.x, alvo.y] = conv(e.clientX, e.clientY); cur.x = alvo.x; cur.y = alvo.y; forcaAlvo = 1; pedir(); }, { passive: true });
+    document.addEventListener("pointerleave", () => { forcaAlvo = 0; pedir(); });
+    document.documentElement.addEventListener("mouseleave", () => { forcaAlvo = 0; pedir(); });
+    window.addEventListener("blur", () => { forcaAlvo = 0; pedir(); });
+  }
+
   /* ================= PAINEL (index principal) ================= */
   function renderPainel(root) {
     document.body.classList.add("painel");
     const base = location.href.replace(/index\.html.*$/, "").replace(/[?#].*$/, "").replace(/\/?$/, "/");
     const camadas = Array.from({ length: 14 }, (_, i) => `<span class="tile-layer" style="--z:${-(i + 1) * 2.2}px"></span>`).join("");
-    const cubo = (cls) => `<div class="cube ${cls}"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
     const lixeira = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>';
 
     root.innerHTML = `
       <div class="p-bg" aria-hidden="true">
         <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
         <div class="floor"></div>
-        ${cubo("c1")}${cubo("c2")}${cubo("c3")}
+        <canvas class="pontos"></canvas>
       </div>
       <header class="p-hero"><div class="wrap p-hero-in">
         <div class="p-hero-txt">
@@ -69,6 +146,7 @@
     const ctx = { root, clientes: CLIENTES, esc, iniciais, gruposDe, base, CFG, efeitos, aoMudar: estatisticas };
     function desenhar() { Q.desenhar(ctx); }
     desenhar();
+    pontos(root.querySelector(".pontos"));
 
     // posição mais recente dos cards, direto do GitHub (quando o site está na Vercel)
     fetch("api/dados/", { cache: "no-store" })
@@ -163,11 +241,10 @@
 
     const v4 = c.tema === "v4";
     if (v4) document.body.classList.add("tema-v4");
-    const cubo = (cls) => `<div class="cube ${cls}"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
     root.innerHTML = `
       ${v4 ? `<div class="p-bg" aria-hidden="true">
         <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-        <div class="floor"></div>${cubo("c1")}${cubo("c2")}${cubo("c3")}
+        <div class="floor"></div><canvas class="pontos"></canvas>
       </div>` : ""}
       <div class="spot" aria-hidden="true"></div>
       <header class="hero"><div class="wrap">
@@ -191,6 +268,7 @@
 
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (v4) pontos(root.querySelector(".pontos"));
 
     // luz de fundo que segue o cursor
     const spot = root.querySelector(".spot");
