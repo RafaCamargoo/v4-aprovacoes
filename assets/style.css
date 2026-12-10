@@ -348,7 +348,7 @@ body.arrastando .quadro a,body.arrastando .quadro button{pointer-events:none}
 
 /* ---------- Textura de pontos 3D (substitui os cubos) ---------- */
 :is(.painel,.tema-v4) .pontos{position:absolute;inset:0;width:100%;height:100%;display:block;
-  transform:perspective(1400px) rotateX(calc(var(--py,0) * -3deg)) rotateY(calc(var(--px,0) * 3deg)) scale(1.04);
-  transition:transform .4s ease-out;
+  transform:perspective(1400px) rotateX(calc(var(--py,0) * -1.5deg)) rotateY(calc(var(--px,0) * 1.5deg)) scale(1.04);
+  transition:transform .9s ease-out;
   -webkit-mask-image:radial-gradient(ellipse 120% 95% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 120% 95% at 50% 40%,#000 55%,transparent 100%)}
 :is(.painel,.tema-v4) .cube{display:none}

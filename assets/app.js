@@ -23,7 +23,7 @@
     if (!cv || !cv.getContext) return;
     const ctx = cv.getContext("2d");
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const GAP = 15, R = 180, BASE = 0.8;
+    const GAP = 16, R = 230, BASE = 0.7;
     let W = 0, H = 0, raf = 0;
     const alvo = { x: -9999, y: -9999 }, cur = { x: -9999, y: -9999 };
     let forca = 0, forcaAlvo = 0;
@@ -39,8 +39,8 @@
 
     function desenhar() {
       raf = 0;
-      cur.x += (alvo.x - cur.x) * 0.16; cur.y += (alvo.y - cur.y) * 0.16;
-      forca += (forcaAlvo - forca) * 0.1;
+      cur.x += (alvo.x - cur.x) * 0.09; cur.y += (alvo.y - cur.y) * 0.09;
+      forca += (forcaAlvo - forca) * 0.06;
       ctx.clearRect(0, 0, W, H);
       const cols = Math.ceil(W / GAP) + 1, rows = Math.ceil(H / GAP) + 1;
       const ox = (W - (cols - 1) * GAP) / 2, oy = (H - (rows - 1) * GAP) / 2;
@@ -55,7 +55,7 @@
           else ctx.rect(x - BASE, y - BASE, BASE * 2, BASE * 2);
         }
       }
-      ctx.fillStyle = "rgba(255,255,255,.12)";
+      ctx.fillStyle = "rgba(255,255,255,.07)";
       ctx.fill();
 
       // pontos perto do cursor: sombra primeiro, ponto elevado por cima
@@ -63,16 +63,16 @@
         const x = perto[k], y = perto[k + 1], dx = perto[k + 2], dy = perto[k + 3], d = perto[k + 4];
         const t = 1 - d / R, e = t * t * (3 - 2 * t) * forca;
         const nx = d ? dx / d : 0, ny = d ? dy / d : 0;
-        const empurra = d * 0.32 * e, sobe = e * 6; // lente: o centro fica, a volta se espalha
+        const empurra = d * 0.18 * e, sobe = e * 3; // lente: o centro fica, a volta se espalha
         const px = x + nx * empurra, py = y + ny * empurra - sobe;
-        const r = BASE + e * 2.6;
-        if (e > 0.08) {
-          ctx.fillStyle = `rgba(0,0,0,${(e * 0.45).toFixed(3)})`;
+        const r = BASE + e * 1.5;
+        if (e > 0.2) {
+          ctx.fillStyle = `rgba(0,0,0,${(e * 0.12).toFixed(3)})`;
           ctx.beginPath(); ctx.arc(x + nx * empurra * 0.6, y + ny * empurra * 0.6 + sobe * 0.35, r * 1.1, 0, 6.283); ctx.fill();
         }
-        const verm = Math.max(0, (e - 0.35) / 0.65);
+        const verm = Math.max(0, (e - 0.45) / 0.55) * 0.55;
         const g = Math.round(255 - verm * 230), b = Math.round(255 - verm * 225);
-        ctx.fillStyle = `rgba(255,${g},${b},${(0.12 + e * 0.8).toFixed(3)})`;
+        ctx.fillStyle = `rgba(255,${g},${b},${(0.07 + e * 0.48).toFixed(3)})`;
         ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
       }
       if (Math.abs(alvo.x - cur.x) > 0.3 || Math.abs(alvo.y - cur.y) > 0.3 || Math.abs(forcaAlvo - forca) > 0.005) pedir();
