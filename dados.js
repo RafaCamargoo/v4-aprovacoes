@@ -34,18 +34,6 @@ window.CLIENTES = [
     ]
   },
   {
-    "slug": "vloca",
-    "nome": "Vloca",
-    "cor": "#E4572E",
-    "status": "aprovacao",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
     "slug": "global-cotton",
     "nome": "Global Cotton",
     "cor": "#2A8FD8",
@@ -62,6 +50,18 @@ window.CLIENTES = [
     "nome": "Vitória Troféus",
     "cor": "#C8202A",
     "status": "aguardando",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
+    "slug": "vloca",
+    "nome": "Vloca",
+    "cor": "#E4572E",
+    "status": "aprovado",
     "natal": [
       "natal-01.jpg"
     ],
