@@ -188,5 +188,19 @@ window.CLIENTES = [
     "anoNovo": [
       "ano-novo-01.jpg"
     ]
+  },
+  {
+    "slug": "atlantica",
+    "nome": "Atlântica",
+    "cor": "#F26B0F",
+    "status": "enviar",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   }
 ];
