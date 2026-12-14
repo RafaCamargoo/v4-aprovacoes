@@ -41,10 +41,10 @@ window.CLIENTES = [
     "cor": "#1F4E9C",
     "status": "aprovacao",
     "natal": [
-      "natal-motion-v1.mp4"
+      "natal-motion-v3.mp4"
     ],
     "anoNovo": [
-      "ano-novo-motion-v1.mp4"
+      "ano-novo-motion-v3.mp4"
     ]
   },
   {
