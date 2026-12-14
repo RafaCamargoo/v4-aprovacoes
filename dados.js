@@ -90,5 +90,19 @@ window.CLIENTES = [
         ]
       }
     ]
+  },
+  {
+    "slug": "pg-quimica",
+    "nome": "PG Química",
+    "cor": "#1FA35B",
+    "status": "enviar",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-v2.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-v3.jpg"
+    ]
   }
 ];
