@@ -118,5 +118,19 @@ window.CLIENTES = [
     "anoNovo": [
       "ano-novo-01.jpg"
     ]
+  },
+  {
+    "slug": "aerotd",
+    "nome": "AeroTD",
+    "cor": "#1B3F8F",
+    "status": "enviar",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   }
 ];
