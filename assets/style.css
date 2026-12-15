@@ -352,3 +352,13 @@ body.arrastando .quadro a,body.arrastando .quadro button{pointer-events:none}
   transition:transform .9s ease-out;
   -webkit-mask-image:radial-gradient(ellipse 120% 95% at 50% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 120% 95% at 50% 40%,#000 55%,transparent 100%)}
 :is(.painel,.tema-v4) .cube{display:none}
+
+/* ---------- Botão de download nas páginas de cliente ---------- */
+.kv-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.kv-rodape figcaption{margin:0}
+.kv-baixar{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:600;
+  color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:background .2s,border-color .2s,transform .2s}
+.kv-baixar:hover{background:var(--accent);border-color:transparent;transform:translateY(-1px)}
+.kv-baixar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kv-media:has(.placeholder) ~ .kv-rodape .kv-baixar,.kv-tilt:has(.placeholder) + .kv-rodape .kv-baixar{display:none}

@@ -23,7 +23,7 @@
     if (!cv || !cv.getContext) return;
     const ctx = cv.getContext("2d");
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const GAP = 16, R = 230, BASE = 0.7;
+    const GAP = 16, R = 380, BASE = 0.7;
     let W = 0, H = 0, raf = 0;
     const alvo = { x: -9999, y: -9999 }, cur = { x: -9999, y: -9999 };
     let forca = 0, forcaAlvo = 0;
@@ -39,8 +39,8 @@
 
     function desenhar() {
       raf = 0;
-      cur.x += (alvo.x - cur.x) * 0.09; cur.y += (alvo.y - cur.y) * 0.09;
-      forca += (forcaAlvo - forca) * 0.06;
+      cur.x += (alvo.x - cur.x) * 0.06; cur.y += (alvo.y - cur.y) * 0.06;
+      forca += (forcaAlvo - forca) * 0.04;
       ctx.clearRect(0, 0, W, H);
       const cols = Math.ceil(W / GAP) + 1, rows = Math.ceil(H / GAP) + 1;
       const ox = (W - (cols - 1) * GAP) / 2, oy = (H - (rows - 1) * GAP) / 2;
@@ -61,18 +61,18 @@
       // pontos perto do cursor: sombra primeiro, ponto elevado por cima
       for (let k = 0; k < perto.length; k += 5) {
         const x = perto[k], y = perto[k + 1], dx = perto[k + 2], dy = perto[k + 3], d = perto[k + 4];
-        const t = 1 - d / R, e = t * t * (3 - 2 * t) * forca;
+        const q = d / R, e = Math.exp(-3.2 * q * q) * (1 - q * q) * forca;
         const nx = d ? dx / d : 0, ny = d ? dy / d : 0;
-        const empurra = d * 0.18 * e, sobe = e * 3; // lente: o centro fica, a volta se espalha
+        const empurra = d * 0.11 * e, sobe = e * 3; // lente: o centro fica, a volta se espalha
         const px = x + nx * empurra, py = y + ny * empurra - sobe;
-        const r = BASE + e * 1.5;
+        const r = BASE + e * 1.8;
         if (e > 0.2) {
           ctx.fillStyle = `rgba(0,0,0,${(e * 0.12).toFixed(3)})`;
           ctx.beginPath(); ctx.arc(x + nx * empurra * 0.6, y + ny * empurra * 0.6 + sobe * 0.35, r * 1.1, 0, 6.283); ctx.fill();
         }
         const verm = Math.max(0, (e - 0.45) / 0.55) * 0.55;
         const g = Math.round(255 - verm * 230), b = Math.round(255 - verm * 225);
-        ctx.fillStyle = `rgba(255,${g},${b},${(0.07 + e * 0.48).toFixed(3)})`;
+        ctx.fillStyle = `rgba(255,${g},${b},${(0.07 + e * 0.55).toFixed(3)})`;
         ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
       }
       if (Math.abs(alvo.x - cur.x) > 0.3 || Math.abs(alvo.y - cur.y) > 0.3 || Math.abs(forcaAlvo - forca) > 0.005) pedir();
@@ -216,6 +216,12 @@
       : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
     const icAmpliar = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 
+    const limpa = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const nomeDownload = (g, arq, i) => {
+      const ext = (arq.match(/\.[a-z0-9]+$/i) || [".jpg"])[0].toLowerCase();
+      return `${limpa(c.nome)}-${limpa(g.titulo)}${g.arquivos.length > 1 ? "-" + String(i + 1).padStart(2, "0") : ""}${ext}`;
+    };
+
     const kvHTML = (g, arq, i) => {
       const id = g.titulo + " " + String(i + 1).padStart(2, "0");
       const midia = ehVideo(arq)
@@ -235,7 +241,13 @@
             <span class="kv-glare"></span>
           </div>
         </div>
-        ${g.arquivos.length > 1 ? `<figcaption>${esc(id)}</figcaption>` : ""}
+        <div class="kv-rodape">
+          ${g.arquivos.length > 1 ? `<figcaption>${esc(id)}</figcaption>` : "<span></span>"}
+          <a class="kv-baixar" href="kvs/${esc(arq)}" download="${esc(nomeDownload(g, arq, i))}">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Baixar ${ehVideo(arq) ? "motion" : "arte"}
+          </a>
+        </div>
       </figure>`;
     };
 
