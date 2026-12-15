@@ -22,20 +22,6 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
-    "slug": "atlantica",
-    "nome": "Atlântica",
-    "cor": "#F26B0F",
-    "status": "aprovacao",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
     "slug": "pg-quimica",
     "nome": "PG Química",
     "cor": "#1FA35B",
@@ -66,6 +52,20 @@ window.CLIENTES = [
     "nome": "Vitória Troféus",
     "cor": "#C8202A",
     "status": "aguardando",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
+    "slug": "atlantica",
+    "nome": "Atlântica",
+    "cor": "#F26B0F",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
     "natal": [
       "natal-01.jpg"
     ],
