@@ -22,6 +22,22 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "tawa",
+    "nome": "Tawá Veículos Especiais",
+    "cor": "#E8B23A",
+    "status": "aprovacao",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-feed.jpg",
+      "natal-stories.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-feed.jpg",
+      "ano-novo-stories.jpg"
+    ]
+  },
+  {
     "slug": "atlantica",
     "nome": "Atlântica",
     "cor": "#F26B0F",
@@ -193,22 +209,6 @@ window.CLIENTES = [
     ],
     "anoNovo": [
       "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "tawa",
-    "nome": "Tawá Veículos Especiais",
-    "cor": "#E8B23A",
-    "status": "enviar",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-feed.jpg",
-      "natal-stories.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-feed.jpg",
-      "ano-novo-stories.jpg"
     ]
   }
 ];
