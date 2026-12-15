@@ -112,28 +112,6 @@ window.CLIENTES = [
     ]
   },
   {
-    "slug": "new-safes-ferias-coletivas",
-    "nome": "New Safes",
-    "cor": "#1F4E9C",
-    "tema": "v4",
-    "status": "aprovado",
-    "campanha": "Pedidos até 08/12",
-    "grupos": [
-      {
-        "titulo": "Feed",
-        "arquivos": [
-          "feed-01.jpg"
-        ]
-      },
-      {
-        "titulo": "Stories",
-        "arquivos": [
-          "stories-01.jpg"
-        ]
-      }
-    ]
-  },
-  {
     "slug": "techmax",
     "nome": "Techmax",
     "cor": "#F47B20",
