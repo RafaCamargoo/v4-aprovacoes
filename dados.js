@@ -79,15 +79,17 @@ window.CLIENTES = [
   },
   {
     "slug": "vitoria-trofeus",
-    "nome": "Vitória Troféus",
+    "nome": "Vitória Store",
     "cor": "#C8202A",
-    "status": "aguardando",
+    "status": "enviar",
     "natal": [
-      "natal-01.jpg"
+      "natal-v2.jpg"
     ],
     "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
+      "ano-novo-v2.jpg"
+    ],
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4"
   },
   {
     "slug": "fares-aquino",
