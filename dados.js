@@ -22,6 +22,20 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "atlantica",
+    "nome": "Atlântica",
+    "cor": "#F26B0F",
+    "status": "aprovacao",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
     "slug": "pg-quimica",
     "nome": "PG Química",
     "cor": "#1FA35B",
@@ -179,20 +193,6 @@ window.CLIENTES = [
     "slug": "ald-arcotherm",
     "nome": "ALD Arcotherm",
     "cor": "#D7141A",
-    "status": "enviar",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "atlantica",
-    "nome": "Atlântica",
-    "cor": "#F26B0F",
     "status": "enviar",
     "campanha": "Natal & Ano Novo 2026",
     "tema": "v4",
