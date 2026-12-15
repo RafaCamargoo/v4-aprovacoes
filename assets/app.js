@@ -55,7 +55,7 @@
           else ctx.rect(x - BASE, y - BASE, BASE * 2, BASE * 2);
         }
       }
-      ctx.fillStyle = "rgba(255,255,255,.07)";
+      ctx.fillStyle = "rgba(255,255,255,.04)";
       ctx.fill();
 
       // pontos perto do cursor: sombra primeiro, ponto elevado por cima
@@ -67,12 +67,12 @@
         const px = x + nx * empurra, py = y + ny * empurra - sobe;
         const r = BASE + e * 1.8;
         if (e > 0.2) {
-          ctx.fillStyle = `rgba(0,0,0,${(e * 0.12).toFixed(3)})`;
+          ctx.fillStyle = `rgba(0,0,0,${(e * 0.07).toFixed(3)})`;
           ctx.beginPath(); ctx.arc(x + nx * empurra * 0.6, y + ny * empurra * 0.6 + sobe * 0.35, r * 1.1, 0, 6.283); ctx.fill();
         }
         const verm = Math.max(0, (e - 0.45) / 0.55) * 0.55;
         const g = Math.round(255 - verm * 230), b = Math.round(255 - verm * 225);
-        ctx.fillStyle = `rgba(255,${g},${b},${(0.07 + e * 0.55).toFixed(3)})`;
+        ctx.fillStyle = `rgba(255,${g},${b},${(0.04 + e * 0.32).toFixed(3)})`;
         ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
       }
       if (Math.abs(alvo.x - cur.x) > 0.3 || Math.abs(alvo.y - cur.y) > 0.3 || Math.abs(forcaAlvo - forca) > 0.005) pedir();
