@@ -22,20 +22,6 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
-    "slug": "fares-aquino",
-    "nome": "Fares Aquino Advocacia",
-    "cor": "#C9A227",
-    "status": "aprovacao",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
     "slug": "atlantica",
     "nome": "Atlântica",
     "cor": "#F26B0F",
@@ -80,6 +66,20 @@ window.CLIENTES = [
     "nome": "Vitória Troféus",
     "cor": "#C8202A",
     "status": "aguardando",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
+    "slug": "fares-aquino",
+    "nome": "Fares Aquino Advocacia",
+    "cor": "#C9A227",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
     "natal": [
       "natal-01.jpg"
     ],
