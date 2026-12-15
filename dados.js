@@ -22,6 +22,20 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "vitoria-trofeus",
+    "nome": "Vitória Store",
+    "cor": "#C8202A",
+    "status": "aprovacao",
+    "natal": [
+      "natal-v2.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-v2.jpg"
+    ],
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4"
+  },
+  {
     "slug": "tawa",
     "nome": "Tawá Veículos Especiais",
     "cor": "#E8B23A",
@@ -76,20 +90,6 @@ window.CLIENTES = [
     "anoNovo": [
       "ano-novo-motion-v3.mp4"
     ]
-  },
-  {
-    "slug": "vitoria-trofeus",
-    "nome": "Vitória Store",
-    "cor": "#C8202A",
-    "status": "enviar",
-    "natal": [
-      "natal-v2.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-v2.jpg"
-    ],
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4"
   },
   {
     "slug": "fares-aquino",
