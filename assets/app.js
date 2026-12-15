@@ -217,13 +217,18 @@
     const icAmpliar = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 
     const limpa = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const FORMATOS = { feed: "Feed", stories: "Stories", story: "Stories", reels: "Reels", banner: "Banner", carrossel: "Carrossel" };
+    const formatoDe = (arq) => { const m = arq.toLowerCase().match(/(feed|stories|story|reels|banner|carrossel)/); return m ? FORMATOS[m[1]] : ""; };
     const nomeDownload = (g, arq, i) => {
       const ext = (arq.match(/\.[a-z0-9]+$/i) || [".jpg"])[0].toLowerCase();
-      return `${limpa(c.nome)}-${limpa(g.titulo)}${g.arquivos.length > 1 ? "-" + String(i + 1).padStart(2, "0") : ""}${ext}`;
+      const f = formatoDe(arq);
+      const sufixo = f ? "-" + limpa(f) : g.arquivos.length > 1 ? "-" + String(i + 1).padStart(2, "0") : "";
+      return `${limpa(c.nome)}-${limpa(g.titulo)}${sufixo}${ext}`;
     };
 
     const kvHTML = (g, arq, i) => {
       const id = g.titulo + " " + String(i + 1).padStart(2, "0");
+      const legenda = formatoDe(arq) || id;
       const midia = ehVideo(arq)
         ? `<video class="kv-video" src="kvs/${esc(arq)}" poster="kvs/${esc(arq.replace(/\.[^.]+$/, "-capa.jpg"))}"
                   muted loop playsinline preload="metadata" aria-label="Motion ${esc(id)} – ${esc(c.nome)}"></video>
@@ -242,7 +247,7 @@
           </div>
         </div>
         <div class="kv-rodape">
-          ${g.arquivos.length > 1 ? `<figcaption>${esc(id)}</figcaption>` : "<span></span>"}
+          ${g.arquivos.length > 1 ? `<figcaption>${esc(legenda)}</figcaption>` : "<span></span>"}
           <a class="kv-baixar" href="kvs/${esc(arq)}" download="${esc(nomeDownload(g, arq, i))}">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
             Baixar ${ehVideo(arq) ? "motion" : "arte"}

@@ -194,5 +194,21 @@ window.CLIENTES = [
     "anoNovo": [
       "ano-novo-01.jpg"
     ]
+  },
+  {
+    "slug": "tawa",
+    "nome": "Tawá Veículos Especiais",
+    "cor": "#E8B23A",
+    "status": "enviar",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-feed.jpg",
+      "natal-stories.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-feed.jpg",
+      "ano-novo-stories.jpg"
+    ]
   }
 ];
