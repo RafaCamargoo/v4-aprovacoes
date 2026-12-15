@@ -226,5 +226,19 @@ window.CLIENTES = [
     "anoNovo": [
       "ano-novo-01.jpg"
     ]
+  },
+  {
+    "slug": "ice-polar",
+    "nome": "Sorvetes Ice Polar",
+    "cor": "#3CC8B4",
+    "status": "enviar",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   }
 ];
