@@ -48,10 +48,10 @@ window.CLIENTES = [
     ]
   },
   {
-    "slug": "global-cotton",
-    "nome": "Global Cotton",
-    "cor": "#2A8FD8",
-    "status": "aprovacao",
+    "slug": "vitoria-trofeus",
+    "nome": "Vitória Troféus",
+    "cor": "#C8202A",
+    "status": "aguardando",
     "natal": [
       "natal-01.jpg"
     ],
@@ -60,10 +60,10 @@ window.CLIENTES = [
     ]
   },
   {
-    "slug": "vitoria-trofeus",
-    "nome": "Vitória Troféus",
-    "cor": "#C8202A",
-    "status": "aguardando",
+    "slug": "global-cotton",
+    "nome": "Global Cotton",
+    "cor": "#2A8FD8",
+    "status": "aprovado",
     "natal": [
       "natal-01.jpg"
     ],
