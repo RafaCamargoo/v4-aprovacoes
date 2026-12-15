@@ -210,5 +210,19 @@ window.CLIENTES = [
     "anoNovo": [
       "ano-novo-01.jpg"
     ]
+  },
+  {
+    "slug": "solucao-locacao",
+    "nome": "Solução Locação",
+    "cor": "#0E8C96",
+    "status": "enviar",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
   }
 ];
