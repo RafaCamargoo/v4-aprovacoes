@@ -74,7 +74,12 @@ window.CLIENTES = [
     "tema": "v4",
     "texto": "Confira o Reels preparado para vocês. Use o botão de som para ouvir, ou abra em tela cheia.",
     "grupos": [
-      { "titulo": "Reels 01", "arquivos": ["reels-643-hatl-01.mp4"] }
+      {
+        "titulo": "Reels 01",
+        "arquivos": [
+          "reels-643-hatl-01.mp4"
+        ]
+      }
     ]
   },
   {
@@ -177,10 +182,12 @@ window.CLIENTES = [
     "campanha": "Natal & Ano Novo 2026",
     "tema": "v4",
     "natal": [
-      "natal-01.jpg"
+      "natal-feed.jpg",
+      "natal-stories.jpg"
     ],
     "anoNovo": [
-      "ano-novo-01.jpg"
+      "ano-novo-feed.jpg",
+      "ano-novo-stories.jpg"
     ]
   },
   {
