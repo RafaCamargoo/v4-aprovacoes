@@ -66,6 +66,18 @@ window.CLIENTES = [
     ]
   },
   {
+    "slug": "atlantica-reels",
+    "nome": "Atlântica",
+    "cor": "#F26B0F",
+    "status": "aprovacao",
+    "campanha": "Reels · 643 HATL",
+    "tema": "v4",
+    "texto": "Confira o Reels preparado para vocês. Use o botão de som para ouvir, ou abra em tela cheia.",
+    "grupos": [
+      { "titulo": "Reels 01", "arquivos": ["reels-643-hatl-01.mp4"] }
+    ]
+  },
+  {
     "slug": "new-safes",
     "nome": "New Safes",
     "cor": "#1F4E9C",
