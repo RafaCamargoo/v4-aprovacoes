@@ -78,6 +78,20 @@ window.CLIENTES = [
     ]
   },
   {
+    "slug": "jundia",
+    "nome": "Sorvetes Jundiá",
+    "cor": "#F5C400",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
     "slug": "techmax",
     "nome": "Techmax",
     "cor": "#F47B20",
@@ -178,20 +192,6 @@ window.CLIENTES = [
     "nome": "Vloca",
     "cor": "#E4572E",
     "status": "aprovado",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "jundia",
-    "nome": "Sorvetes Jundiá",
-    "cor": "#F5C400",
-    "status": "enviar",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
     "natal": [
       "natal-01.jpg"
     ],
