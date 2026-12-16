@@ -106,6 +106,20 @@ window.CLIENTES = [
     ]
   },
   {
+    "slug": "ald-arcotherm",
+    "nome": "ALD Arcotherm",
+    "cor": "#D7141A",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
     "slug": "fares-aquino",
     "nome": "Fares Aquino Advocacia",
     "cor": "#C9A227",
@@ -189,20 +203,6 @@ window.CLIENTES = [
     "slug": "florestec",
     "nome": "Florestec",
     "cor": "#2DB83D",
-    "status": "enviar",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "ald-arcotherm",
-    "nome": "ALD Arcotherm",
-    "cor": "#D7141A",
     "status": "enviar",
     "campanha": "Natal & Ano Novo 2026",
     "tema": "v4",
