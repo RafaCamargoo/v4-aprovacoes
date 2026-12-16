@@ -117,10 +117,12 @@ window.CLIENTES = [
     "campanha": "Natal & Ano Novo 2026",
     "tema": "v4",
     "natal": [
-      "natal-01.jpg"
+      "natal-feed.jpg",
+      "natal-stories.jpg"
     ],
     "anoNovo": [
-      "ano-novo-01.jpg"
+      "ano-novo-feed.jpg",
+      "ano-novo-stories.jpg"
     ]
   },
   {
