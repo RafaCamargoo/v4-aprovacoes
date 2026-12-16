@@ -78,6 +78,20 @@ window.CLIENTES = [
     ]
   },
   {
+    "slug": "pernambuco-quimica",
+    "nome": "Pernambuco Química",
+    "cor": "#A51C22",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-01.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-01.jpg"
+    ]
+  },
+  {
     "slug": "ice-polar",
     "nome": "Sorvetes Ice Polar",
     "cor": "#3CC8B4",
@@ -206,20 +220,6 @@ window.CLIENTES = [
     "nome": "Vloca",
     "cor": "#E4572E",
     "status": "aprovado",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "pernambuco-quimica",
-    "nome": "Pernambuco Química",
-    "cor": "#A51C22",
-    "status": "enviar",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
     "natal": [
       "natal-01.jpg"
     ],
