@@ -22,6 +22,22 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "ald-arcotherm",
+    "nome": "ALD Arcotherm",
+    "cor": "#D7141A",
+    "status": "aprovacao",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-feed-v2.jpg",
+      "natal-stories-v2.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-feed-v2.jpg",
+      "ano-novo-stories-v2.jpg"
+    ]
+  },
+  {
     "slug": "vitoria-trofeus",
     "nome": "Vitória Store",
     "cor": "#C8202A",
@@ -188,22 +204,6 @@ window.CLIENTES = [
     "anoNovo": [
       "ano-novo-feed.jpg",
       "ano-novo-stories.jpg"
-    ]
-  },
-  {
-    "slug": "ald-arcotherm",
-    "nome": "ALD Arcotherm",
-    "cor": "#D7141A",
-    "status": "enviar",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-feed-v2.jpg",
-      "natal-stories-v2.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-feed-v2.jpg",
-      "ano-novo-stories-v2.jpg"
     ]
   },
   {
