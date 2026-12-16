@@ -66,20 +66,6 @@ window.CLIENTES = [
     ]
   },
   {
-    "slug": "pg-quimica",
-    "nome": "PG Química",
-    "cor": "#1FA35B",
-    "status": "aprovacao",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-v2.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-v3.jpg"
-    ]
-  },
-  {
     "slug": "new-safes",
     "nome": "New Safes",
     "cor": "#1F4E9C",
@@ -131,6 +117,20 @@ window.CLIENTES = [
     ],
     "anoNovo": [
       "ano-novo-01.jpg"
+    ]
+  },
+  {
+    "slug": "pg-quimica",
+    "nome": "PG Química",
+    "cor": "#1FA35B",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-v2.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-v3.jpg"
     ]
   },
   {
