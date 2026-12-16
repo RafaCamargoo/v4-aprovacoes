@@ -194,14 +194,16 @@ window.CLIENTES = [
     "slug": "ald-arcotherm",
     "nome": "ALD Arcotherm",
     "cor": "#D7141A",
-    "status": "aprovado",
+    "status": "enviar",
     "campanha": "Natal & Ano Novo 2026",
     "tema": "v4",
     "natal": [
-      "natal-01.jpg"
+      "natal-feed-v2.jpg",
+      "natal-stories-v2.jpg"
     ],
     "anoNovo": [
-      "ano-novo-01.jpg"
+      "ano-novo-feed-v2.jpg",
+      "ano-novo-stories-v2.jpg"
     ]
   },
   {
