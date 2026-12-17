@@ -267,11 +267,24 @@ window.CLIENTES = [
     "status": "enviar",
     "campanha": "Natal & Ano Novo 2026",
     "tema": "v4",
-    "natal": [
-      "natal-01.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-01.jpg"
+    "grupos": [
+      {
+        "titulo": "Natal",
+        "arquivos": [
+          "natal-01.jpg",
+          "natal-02.jpg"
+        ],
+        "legendas": [
+          "Opção 1",
+          "Opção 2"
+        ]
+      },
+      {
+        "titulo": "Ano Novo",
+        "arquivos": [
+          "ano-novo-01.jpg"
+        ]
+      }
     ]
   },
   {
