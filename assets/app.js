@@ -221,14 +221,14 @@
     const formatoDe = (arq) => { const m = arq.toLowerCase().match(/(feed|stories|story|reels|banner|carrossel)/); return m ? FORMATOS[m[1]] : ""; };
     const nomeDownload = (g, arq, i) => {
       const ext = (arq.match(/\.[a-z0-9]+$/i) || [".jpg"])[0].toLowerCase();
-      const f = formatoDe(arq);
+      const f = (g.legendas && g.legendas[i]) || formatoDe(arq);
       const sufixo = f ? "-" + limpa(f) : g.arquivos.length > 1 ? "-" + String(i + 1).padStart(2, "0") : "";
       return `${limpa(c.nome)}-${limpa(g.titulo)}${sufixo}${ext}`;
     };
 
     const kvHTML = (g, arq, i) => {
       const id = g.titulo + " " + String(i + 1).padStart(2, "0");
-      const legenda = formatoDe(arq) || id;
+      const legenda = (g.legendas && g.legendas[i]) || formatoDe(arq) || id;
       const midia = ehVideo(arq)
         ? `<video class="kv-video" src="kvs/${esc(arq)}" poster="kvs/${esc(arq.replace(/\.[^.]+$/, "-capa.jpg"))}"
                   muted loop playsinline preload="metadata" aria-label="Motion ${esc(id)} – ${esc(c.nome)}"></video>
@@ -272,7 +272,7 @@
           : "Confira as artes preparadas para vocês. Clique em uma arte para ver em tamanho maior."))}</p>
       </div></header>
       <main class="wrap">
-        <div class="colunas cols-${grupos.length}">
+        <div class="colunas cols-${grupos.length}${grupos.length === 1 && grupos[0].arquivos.length > 2 ? " em-grade" : ""}">
           ${grupos.map((g, gi) => `
             <section class="coluna" id="${g.id}" style="--gd:${gi * 180}ms">
               <h2 class="coluna-titulo">${esc(g.titulo)}</h2>

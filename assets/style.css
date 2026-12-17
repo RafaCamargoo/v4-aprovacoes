@@ -362,3 +362,14 @@ body.arrastando .quadro a,body.arrastando .quadro button{pointer-events:none}
 .kv-baixar:hover{background:var(--accent);border-color:transparent;transform:translateY(-1px)}
 .kv-baixar:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .kv-media:has(.placeholder) ~ .kv-rodape .kv-baixar,.kv-tilt:has(.placeholder) + .kv-rodape .kv-baixar{display:none}
+
+/* ---------- Página com uma coluna e várias artes: grade ---------- */
+.colunas.em-grade .coluna-kvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+@media(min-width:760px){.colunas.em-grade .coluna-kvs{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}}
+.colunas.em-grade .kv-media{width:100%}
+.colunas.em-grade .kv-media img,.colunas.em-grade .kv-media video{width:100%;max-height:none}
+.colunas.em-grade .kv-rodape{flex-direction:column;align-items:stretch;gap:8px}
+.colunas.em-grade .kv-rodape figcaption{font-size:14px;color:rgba(255,255,255,.85)}
+.colunas.em-grade .kv-baixar{justify-content:center;padding:0 10px;font-size:13px}
+.colunas.em-grade .kv{display:flex;flex-direction:column}
+.colunas.em-grade .kv-rodape{flex:1;justify-content:space-between}
