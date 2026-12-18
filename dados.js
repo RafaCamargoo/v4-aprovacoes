@@ -123,6 +123,35 @@ window.CLIENTES = [
     ]
   },
   {
+    "slug": "fares-aquino-capas",
+    "nome": "Fares Aquino Advocacia",
+    "cor": "#C9A227",
+    "status": "aprovado",
+    "campanha": "Capas de Stories · Direito previdenciário",
+    "tema": "v4",
+    "grupos": [
+      {
+        "titulo": "Capas de Stories",
+        "arquivos": [
+          "aposentadoria-invalidez-v4.jpg",
+          "auxilio-acidente-v4.jpg",
+          "bpc-idoso-sem-renda-v4.jpg",
+          "pensao-por-morte-v4.jpg",
+          "salario-maternidade-v5.jpg",
+          "acidente-de-trabalho-v4.jpg"
+        ],
+        "legendas": [
+          "Aposentadoria por invalidez",
+          "Auxílio-acidente",
+          "BPC para idoso sem renda",
+          "Pensão por morte",
+          "Salário-maternidade",
+          "Acidente de trabalho"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "solucao-locacao",
     "nome": "Solução Locação",
     "cor": "#0E8C96",
@@ -297,35 +326,6 @@ window.CLIENTES = [
     ],
     "anoNovo": [
       "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "fares-aquino-capas",
-    "nome": "Fares Aquino Advocacia",
-    "cor": "#C9A227",
-    "status": "enviar",
-    "campanha": "Capas de Stories · Direito previdenciário",
-    "tema": "v4",
-    "grupos": [
-      {
-        "titulo": "Capas de Stories",
-        "arquivos": [
-          "aposentadoria-invalidez-v4.jpg",
-          "auxilio-acidente-v4.jpg",
-          "bpc-idoso-sem-renda-v4.jpg",
-          "pensao-por-morte-v4.jpg",
-          "salario-maternidade-v5.jpg",
-          "acidente-de-trabalho-v4.jpg"
-        ],
-        "legendas": [
-          "Aposentadoria por invalidez",
-          "Auxílio-acidente",
-          "BPC para idoso sem renda",
-          "Pensão por morte",
-          "Salário-maternidade",
-          "Acidente de trabalho"
-        ]
-      }
     ]
   }
 ];
