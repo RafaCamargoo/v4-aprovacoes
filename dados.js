@@ -26,14 +26,14 @@ window.CLIENTES = [
     "nome": "VLoca",
     "cor": "#FF5A0D",
     "status": "aprovacao",
-    "campanha": "Reels · Motoboy & Envios iFood",
+    "campanha": "Reels · Motoboy & Envios iFood · Black prorrogada",
     "tema": "v4",
     "texto": "Confira o Reels preparado para vocês. Use o botão de som para ouvir, ou abra em tela cheia.",
     "grupos": [
       {
         "titulo": "Reels",
         "arquivos": [
-          "reels-motoboy-ifood-v2.mp4"
+          "reels-motoboy-ifood-black-v4.mp4"
         ]
       }
     ]
