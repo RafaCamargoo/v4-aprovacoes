@@ -22,6 +22,23 @@ window.CONFIG = {
 
 window.CLIENTES = [
   {
+    "slug": "vloca-reels",
+    "nome": "VLoca",
+    "cor": "#FF5A0D",
+    "status": "aprovacao",
+    "campanha": "Reels · Motoboy & Envios iFood",
+    "tema": "v4",
+    "texto": "Confira o Reels preparado para vocês. Use o botão de som para ouvir, ou abra em tela cheia.",
+    "grupos": [
+      {
+        "titulo": "Reels",
+        "arquivos": [
+          "reels-motoboy-ifood-v2.mp4"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "tawa",
     "nome": "Tawá Veículos Especiais",
     "cor": "#E8B23A",
