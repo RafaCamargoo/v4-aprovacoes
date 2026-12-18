@@ -96,8 +96,18 @@ window.CLIENTES = [
           "reels-643-hatl-01-v5.mp4"
         ]
       },
-      { "titulo": "Reels 02", "arquivos": ["reels-643-hatl-02-v2.mp4"] },
-      { "titulo": "Reels 03", "arquivos": ["reels-643-hatl-03-v3.mp4"] }
+      {
+        "titulo": "Reels 02",
+        "arquivos": [
+          "reels-643-hatl-02-v2.mp4"
+        ]
+      },
+      {
+        "titulo": "Reels 03",
+        "arquivos": [
+          "reels-643-hatl-03-v3.mp4"
+        ]
+      }
     ]
   },
   {
@@ -110,6 +120,33 @@ window.CLIENTES = [
     ],
     "anoNovo": [
       "ano-novo-motion-v3.mp4"
+    ]
+  },
+  {
+    "slug": "solucao-locacao",
+    "nome": "Solução Locação",
+    "cor": "#0E8C96",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "grupos": [
+      {
+        "titulo": "Natal",
+        "arquivos": [
+          "natal-01.jpg",
+          "natal-02.jpg"
+        ],
+        "legendas": [
+          "Opção 1",
+          "Opção 2"
+        ]
+      },
+      {
+        "titulo": "Ano Novo",
+        "arquivos": [
+          "ano-novo-01.jpg"
+        ]
+      }
     ]
   },
   {
@@ -260,33 +297,6 @@ window.CLIENTES = [
     ],
     "anoNovo": [
       "ano-novo-01.jpg"
-    ]
-  },
-  {
-    "slug": "solucao-locacao",
-    "nome": "Solução Locação",
-    "cor": "#0E8C96",
-    "status": "enviar",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "grupos": [
-      {
-        "titulo": "Natal",
-        "arquivos": [
-          "natal-01.jpg",
-          "natal-02.jpg"
-        ],
-        "legendas": [
-          "Opção 1",
-          "Opção 2"
-        ]
-      },
-      {
-        "titulo": "Ano Novo",
-        "arquivos": [
-          "ano-novo-01.jpg"
-        ]
-      }
     ]
   },
   {
