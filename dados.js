@@ -39,22 +39,6 @@ window.CLIENTES = [
     ]
   },
   {
-    "slug": "tawa",
-    "nome": "Tawá Veículos Especiais",
-    "cor": "#E8B23A",
-    "status": "aprovacao",
-    "campanha": "Natal & Ano Novo 2026",
-    "tema": "v4",
-    "natal": [
-      "natal-feed.jpg",
-      "natal-stories.jpg"
-    ],
-    "anoNovo": [
-      "ano-novo-feed.jpg",
-      "ano-novo-stories.jpg"
-    ]
-  },
-  {
     "slug": "atlantica",
     "nome": "Atlântica",
     "cor": "#F26B0F",
@@ -107,6 +91,22 @@ window.CLIENTES = [
     ],
     "anoNovo": [
       "ano-novo-motion-v3.mp4"
+    ]
+  },
+  {
+    "slug": "tawa",
+    "nome": "Tawá Veículos Especiais",
+    "cor": "#E8B23A",
+    "status": "aprovado",
+    "campanha": "Natal & Ano Novo 2026",
+    "tema": "v4",
+    "natal": [
+      "natal-feed.jpg",
+      "natal-stories.jpg"
+    ],
+    "anoNovo": [
+      "ano-novo-feed.jpg",
+      "ano-novo-stories.jpg"
     ]
   },
   {
