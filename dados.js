@@ -88,14 +88,16 @@ window.CLIENTES = [
     "status": "aprovacao",
     "campanha": "Reels · 643 HATL",
     "tema": "v4",
-    "texto": "Confira o Reels preparado para vocês. Use o botão de som para ouvir, ou abra em tela cheia.",
+    "texto": "Confira os Reels preparados para vocês. Use o botão de som para ouvir, ou abra em tela cheia.",
     "grupos": [
       {
         "titulo": "Reels 01",
         "arquivos": [
           "reels-643-hatl-01-v5.mp4"
         ]
-      }
+      },
+      { "titulo": "Reels 02", "arquivos": ["reels-643-hatl-02-v2.mp4"] },
+      { "titulo": "Reels 03", "arquivos": ["reels-643-hatl-03-v3.mp4"] }
     ]
   },
   {
